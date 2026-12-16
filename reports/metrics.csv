@@ -1,0 +1,17 @@
+metric,value,unit,scope,how_measured
+lecture_hours_processed,4.1,hours,5 lectures,audio length
+frames_extracted,2955.0,frames,1 frame every 5 s,OpenCV
+frame_classifier_accuracy,99.7,%,327 labelled frames,MobileNetV3-Small (ImageNet weights) fine-tuned; leave-one-lecture-out cross-validation
+frame_classifier_macro_f1,0.99,score 0-1,327 labelled frames,macro average over slide / code / speaker / other
+speech_wer,3.54,%,"5 lectures, 33211 reference words","Whisper large-v3-turbo raw output vs MIT human .srt; lower-case, punctuation removed; numbers not normalised"
+pdf_pages_readable,43.8,%,169 PDF pages,pypdf text extraction; pages with glyph codes or <50% letters are unreadable
+ocr_slides_matched_to_pdf,43.0,%,149 OCR'd slides,"OCR title vs PDF page title, ratio >= 85 after removing whitespace"
+ocr_title_exact_match,93.8,%,"64 slides matched to PDF pages, lectures with readable PDFs","whitespace-insensitive, case-insensitive"
+ocr_title_char_accuracy,99.7,%,"64 slides matched to PDF pages, lectures with readable PDFs",1 - normalised Levenshtein distance
+ocr_body_word_recall,74.7,%,"64 slides matched to PDF pages, lectures with readable PDFs",share of the PDF page's body words (2+ letters) found in the OCR text; slides revealed bullet by bullet can lower it
+speech_realtime_factor,18.5,x real time,RTX 5070 Laptop GPU,audio seconds / transcription seconds
+ocr_seconds,237.4,s,ocr_ppocrv5_mobile_cpu_228_slides,"CPU, one frame per slide group"
+transcript_issues_raw,1.22,% of rows,transcript,sum of row-level checks in clean.py
+transcript_issues_clean,0.0,% of rows,transcript,same checks after cleaning
+ocr_lines_issues_raw,40.81,% of rows,ocr_lines,sum of row-level checks in clean.py
+ocr_lines_issues_clean,0.0,% of rows,ocr_lines,same checks after cleaning

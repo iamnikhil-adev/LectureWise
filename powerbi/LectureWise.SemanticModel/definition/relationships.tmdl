@@ -1,0 +1,28 @@
+relationship rel_fact_minute_lecture_no_dim_lecture
+	fromColumn: fact_minute.lecture_no
+	toColumn: dim_lecture.lecture_no
+
+relationship rel_fact_minute_topic_key_dim_topic
+	fromColumn: fact_minute.topic_key
+	toColumn: dim_topic.topic_key
+
+relationship rel_fact_minute_minute_index_dim_minute
+	fromColumn: fact_minute.minute_index
+	toColumn: dim_minute.minute_index
+
+relationship rel_slides_lecture_no_dim_lecture
+	fromColumn: slides.lecture_no
+	toColumn: dim_lecture.lecture_no
+
+relationship rel_slides_topic_key_dim_topic
+	fromColumn: slides.topic_key
+	toColumn: dim_topic.topic_key
+
+relationship rel_segments_lecture_no_dim_lecture
+	fromColumn: segments.lecture_no
+	toColumn: dim_lecture.lecture_no
+
+relationship rel_segments_topic_key_dim_topic
+	fromColumn: segments.topic_key
+	toColumn: dim_topic.topic_key
+

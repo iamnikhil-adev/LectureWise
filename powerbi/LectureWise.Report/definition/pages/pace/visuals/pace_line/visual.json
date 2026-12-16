@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "pace_line",
+  "position": {
+    "x": 20,
+    "y": 20,
+    "z": 0,
+    "height": 330,
+    "width": 820,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_minute"
+                    }
+                  },
+                  "Property": "minute_index"
+                }
+              },
+              "queryRef": "dim_minute.minute_index",
+              "nativeQueryRef": "minute_index",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_lecture"
+                    }
+                  },
+                  "Property": "lecture_label"
+                }
+              },
+              "queryRef": "dim_lecture.lecture_label",
+              "nativeQueryRef": "lecture_label"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_minute"
+                    }
+                  },
+                  "Property": "Speaking Rate (wpm)"
+                }
+              },
+              "queryRef": "fact_minute.Speaking Rate (wpm)",
+              "nativeQueryRef": "Speaking Rate (wpm)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Speaking rate by minute (words per minute)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

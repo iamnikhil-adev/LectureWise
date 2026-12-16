@@ -1,0 +1,16 @@
+table,step,rows_before,rows_after,rows_changed,note
+transcript,drop empty segments,4252,4252,0,
+transcript,drop MIT licence boilerplate,4252,4217,0,intro and outro notice
+transcript,drop consecutive duplicate segments,4217,4213,0,Whisper repetition
+transcript,drop likely non-speech segments,4213,4213,0,no_speech_prob > 0.6 and avg_logprob < -1
+transcript,clip overlapping timestamps / drop zero-length,4213,4213,0,
+transcript,"remove filler words (um, uh, hmm)",4213,4213,0,
+transcript,normalise technical terms and names,4213,4213,18,"k-means, k-nearest, KNN, AUROC, ROC, PyLab, Guttag"
+transcript,drop segments left empty,4213,4213,0,
+ocr_lines,drop empty lines,4423,4396,0,
+ocr_lines,drop low-confidence lines (score < 0.75),4396,4130,0,
+ocr_lines,drop slide footers and page numbers,4130,3428,0,"e.g. '6.0002 LECTURE 13', '27'"
+ocr_lines,drop fragments under 2 characters,3428,3354,0,
+ocr_lines,"fix 0->o inside words, collapse whitespace",3354,3354,30,
+ocr_lines,collapse repeated lines within a slide,3354,2647,0,"mostly table cells such as 'True', '0', '1.414'"
+slides,merge OCR groups into distinct slides,228,149,0,same title (ratio>=90) and overlapping text (token_set>=90)

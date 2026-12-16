@@ -1,0 +1,32 @@
+table dim_topic
+	lineageTag: 307e386e-c29e-4f53-9c85-bf9383e84758
+
+	column topic_key
+		dataType: int64
+		lineageTag: 763ca3b5-078c-46fb-97a4-7223fd11c11b
+		summarizeBy: none
+		sourceColumn: topic_key
+
+	column topic
+		dataType: string
+		lineageTag: adc99cb9-d128-4f64-b4e7-693554fe0c06
+		summarizeBy: none
+		sourceColumn: topic
+		sortByColumn: topic_order
+
+	column topic_order
+		dataType: int64
+		lineageTag: c05fda49-8bd4-4012-b4d9-ea8eca4b0d9d
+		summarizeBy: none
+		sourceColumn: topic_order
+
+	partition dim_topic = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "\data\processed\dim_topic.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"topic_key", Int64.Type}, {"topic", type text}, {"topic_order", Int64.Type}}, "en-US")
+				in
+				    Typed
+

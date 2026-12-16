@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "pace_part",
+  "position": {
+    "x": 860,
+    "y": 20,
+    "z": 0,
+    "height": 330,
+    "width": 400,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_minute"
+                    }
+                  },
+                  "Property": "lecture_part"
+                }
+              },
+              "queryRef": "fact_minute.lecture_part",
+              "nativeQueryRef": "lecture_part",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_minute"
+                    }
+                  },
+                  "Property": "Speaking Rate (wpm)"
+                }
+              },
+              "queryRef": "fact_minute.Speaking Rate (wpm)",
+              "nativeQueryRef": "Speaking Rate (wpm)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Pace at start, middle, end'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

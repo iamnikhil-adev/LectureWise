@@ -1,0 +1,17 @@
+table,check,raw_count,raw_pct,clean_count,clean_pct
+transcript,empty_text,0,0.0,0,0.0
+transcript,licence_boilerplate,30,0.71,0,0.0
+transcript,duplicate_consecutive,4,0.09,0,0.0
+transcript,overlapping_timestamps,0,0.0,0,0.0
+transcript,non_positive_duration,0,0.0,0,0.0
+transcript,filler_words,0,0.0,0,0.0
+transcript,inconsistent_terms,18,0.42,0,0.0
+transcript,TOTAL rows with any issue,52,1.22,0,0.0
+ocr_lines,empty_text,27,0.61,0,0.0
+ocr_lines,low_confidence,293,6.62,0,0.0
+ocr_lines,footer_or_page_number,740,16.73,0,0.0
+ocr_lines,too_short,437,9.88,0,0.0
+ocr_lines,repeated_line_in_slide,920,20.8,0,0.0
+ocr_lines,zero_for_o_inside_word,7,0.16,0,0.0
+ocr_lines,extra_whitespace,30,0.68,0,0.0
+ocr_lines,TOTAL rows with any issue,1805,40.81,0,0.0

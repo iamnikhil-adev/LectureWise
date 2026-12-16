@@ -1,0 +1,117 @@
+{
+  "method": "MobileNetV3-Small (ImageNet weights) fine-tuned; leave-one-lecture-out cross-validation",
+  "n_labelled": 327,
+  "class_counts": {
+    "speaker": 200,
+    "slide": 88,
+    "other": 24,
+    "code": 15
+  },
+  "accuracy": 0.9969,
+  "macro_f1": 0.99,
+  "per_class": {
+    "slide": {
+      "precision": 0.9887640449438202,
+      "recall": 1.0,
+      "f1-score": 0.9943502824858758,
+      "support": 88.0
+    },
+    "code": {
+      "precision": 1.0,
+      "recall": 0.9333333333333333,
+      "f1-score": 0.9655172413793104,
+      "support": 15.0
+    },
+    "speaker": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 200.0
+    },
+    "other": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 24.0
+    },
+    "accuracy": 0.9969418960244648,
+    "macro avg": {
+      "precision": 0.997191011235955,
+      "recall": 0.9833333333333334,
+      "f1-score": 0.9899668809662965,
+      "support": 327.0
+    },
+    "weighted avg": {
+      "precision": 0.996976256743291,
+      "recall": 0.9969418960244648,
+      "f1-score": 0.9968978088056475,
+      "support": 327.0
+    }
+  },
+  "confusion_matrix": {
+    "rows_true_cols_pred": [
+      "slide",
+      "code",
+      "speaker",
+      "other"
+    ],
+    "matrix": [
+      [
+        88,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        14,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        200,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        24
+      ]
+    ]
+  },
+  "folds": [
+    {
+      "held_out_lecture": 11,
+      "n": 65,
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    },
+    {
+      "held_out_lecture": 12,
+      "n": 66,
+      "accuracy": 0.9848,
+      "macro_f1": 0.9429
+    },
+    {
+      "held_out_lecture": 13,
+      "n": 66,
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    },
+    {
+      "held_out_lecture": 14,
+      "n": 66,
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    },
+    {
+      "held_out_lecture": 15,
+      "n": 64,
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    }
+  ]
+}

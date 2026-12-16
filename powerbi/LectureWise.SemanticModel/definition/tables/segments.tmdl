@@ -1,0 +1,76 @@
+table segments
+	lineageTag: c1c3143f-25ac-4290-9414-f91b7eb09b34
+
+	column lecture_no
+		dataType: int64
+		isHidden
+		lineageTag: 25edabb4-db6d-4e91-a452-283cb4df0f36
+		summarizeBy: none
+		sourceColumn: lecture_no
+
+	column seg_id
+		dataType: int64
+		lineageTag: 338d12e1-fa23-4bab-aa17-66db61cbeea1
+		summarizeBy: none
+		sourceColumn: seg_id
+
+	column minute_index
+		dataType: int64
+		lineageTag: f653928b-1575-46fe-b963-f4c0c08b3bc4
+		summarizeBy: none
+		sourceColumn: minute_index
+
+	column topic_key
+		dataType: int64
+		isHidden
+		lineageTag: 39ea4ad9-8081-4320-88d6-ba619ee2d53b
+		summarizeBy: none
+		sourceColumn: topic_key
+
+	column start_sec
+		dataType: double
+		lineageTag: 53908772-5f55-410f-bbcc-db15f53d8561
+		summarizeBy: none
+		sourceColumn: start_sec
+
+	column end_sec
+		dataType: double
+		lineageTag: 6ce61f55-1b68-4587-bbf7-a248dfbc5f1f
+		summarizeBy: none
+		sourceColumn: end_sec
+
+	column start_label
+		dataType: string
+		lineageTag: 64cc957f-8d4f-423e-8c3d-377d9ad3fd8d
+		summarizeBy: none
+		sourceColumn: start_label
+
+	column text
+		dataType: string
+		lineageTag: 60cb7fb8-d410-48d8-8898-987c4cabdb22
+		summarizeBy: none
+		sourceColumn: text
+
+	column words
+		dataType: int64
+		lineageTag: 882e878f-2ab4-4c99-b8bf-c2e9cb6a21b7
+		summarizeBy: none
+		sourceColumn: words
+
+	column video_link
+		dataType: string
+		lineageTag: 360f34b3-376a-444b-915c-346a649943ce
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: video_link
+
+	partition segments = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "\data\processed\segments.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"lecture_no", Int64.Type}, {"seg_id", Int64.Type}, {"minute_index", Int64.Type}, {"topic_key", Int64.Type}, {"start_sec", type number}, {"end_sec", type number}, {"start_label", type text}, {"text", type text}, {"words", Int64.Type}, {"video_link", type text}}, "en-US")
+				in
+				    Typed
+

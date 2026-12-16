@@ -1,0 +1,23 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["fact_minute","dim_lecture","dim_topic","dim_minute","slides","segments","metrics","ProjectFolder"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fact_minute
+ref table dim_lecture
+ref table dim_topic
+ref table dim_minute
+ref table slides
+ref table segments
+ref table metrics
+
+ref cultureInfo en-US
+

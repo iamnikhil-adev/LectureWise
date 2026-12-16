@@ -1,0 +1,43 @@
+table metrics
+	lineageTag: 7473aa76-b840-4669-84d7-2fa4bb5a870f
+
+	column metric
+		dataType: string
+		lineageTag: f11ae84a-7824-48e2-aa64-a1dec99832e0
+		summarizeBy: none
+		sourceColumn: metric
+
+	column value
+		dataType: double
+		lineageTag: 0f2022f6-5074-49f3-a175-63d6095149d4
+		summarizeBy: none
+		sourceColumn: value
+
+	column unit
+		dataType: string
+		lineageTag: 2ce01abf-ea36-425e-878b-d6300cd556fb
+		summarizeBy: none
+		sourceColumn: unit
+
+	column scope
+		dataType: string
+		lineageTag: 37afa541-45c4-4600-98f4-52da40545843
+		summarizeBy: none
+		sourceColumn: scope
+
+	column how_measured
+		dataType: string
+		lineageTag: 1d67f518-6418-47de-bfcc-10cd498dc210
+		summarizeBy: none
+		sourceColumn: how_measured
+
+	partition metrics = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "\reports\metrics.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"metric", type text}, {"value", type number}, {"unit", type text}, {"scope", type text}, {"how_measured", type text}}, "en-US")
+				in
+				    Typed
+

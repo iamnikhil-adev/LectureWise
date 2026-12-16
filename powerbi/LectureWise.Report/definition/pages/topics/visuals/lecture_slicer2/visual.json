@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "lecture_slicer2",
+  "position": {
+    "x": 1100,
+    "y": 375,
+    "z": 0,
+    "height": 120,
+    "width": 150,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_lecture"
+                    }
+                  },
+                  "Property": "lecture_no"
+                }
+              },
+              "queryRef": "dim_lecture.lecture_no",
+              "nativeQueryRef": "lecture_no",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

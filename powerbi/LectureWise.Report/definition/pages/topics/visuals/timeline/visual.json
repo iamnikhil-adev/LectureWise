@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "timeline",
+  "position": {
+    "x": 20,
+    "y": 370,
+    "z": 0,
+    "height": 330,
+    "width": 1240,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "columnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_minute"
+                    }
+                  },
+                  "Property": "minute_index"
+                }
+              },
+              "queryRef": "dim_minute.minute_index",
+              "nativeQueryRef": "minute_index",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_topic"
+                    }
+                  },
+                  "Property": "topic"
+                }
+              },
+              "queryRef": "dim_topic.topic",
+              "nativeQueryRef": "topic"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_minute"
+                    }
+                  },
+                  "Property": "Lecture Minutes"
+                }
+              },
+              "queryRef": "fact_minute.Lecture Minutes",
+              "nativeQueryRef": "Lecture Minutes"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Topic timeline: minutes of lecture (filter with the lecture slicer)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,138 @@
+table fact_minute
+	lineageTag: 4052d186-159a-439b-b05f-f6379b637607
+
+	measure 'Lecture Minutes' = COUNTROWS ( fact_minute )
+		formatString: #,0
+		lineageTag: 316c7c0d-7e7c-45ff-bd22-442cc70a227b
+
+	measure 'Words Spoken' = SUM ( fact_minute[words_spoken] )
+		formatString: #,0
+		lineageTag: 6d3aad7a-b0a2-4233-8c12-450acca3e6d8
+
+	measure 'Speaking Rate (wpm)' = DIVIDE ( [Words Spoken], SUM ( fact_minute[speech_sec] ) / 60 )
+		formatString: #,0
+		lineageTag: 247de931-9912-4db7-a466-6fefa3c64da5
+
+	measure 'Pace vs Lecture Avg (wpm)' = VAR rate = [Speaking Rate (wpm)] RETURN IF ( NOT ISBLANK ( rate ), rate - CALCULATE ( [Speaking Rate (wpm)], REMOVEFILTERS ( dim_minute ), REMOVEFILTERS ( dim_topic ) ) )
+		formatString: #,0
+		lineageTag: 25fbb556-2946-4259-8e17-507bc5e5233c
+
+	measure 'Topic Share %' = DIVIDE ( [Lecture Minutes], CALCULATE ( [Lecture Minutes], REMOVEFILTERS ( dim_topic ) ) )
+		formatString: 0.0%
+		lineageTag: 57d3a80a-7c7f-4ef9-96be-822c73a07a79
+
+	measure 'Slide Screen Share %' = VAR screen = SUM ( fact_minute[slide_sec] ) + SUM ( fact_minute[code_sec] ) + SUM ( fact_minute[speaker_sec] ) + SUM ( fact_minute[other_sec] ) RETURN DIVIDE ( SUM ( fact_minute[slide_sec] ), screen )
+		formatString: 0.0%
+		lineageTag: 757dab26-b3df-4f67-8f90-fe1a6c647375
+
+	measure 'Code Demo Minutes' = DIVIDE ( SUM ( fact_minute[code_sec] ), 60 )
+		formatString: #,0
+		lineageTag: 058e3c52-7df4-4bbb-a437-8a1057b32afb
+
+	measure 'Slides per 10 Min' = DIVIDE ( SUM ( fact_minute[slide_changes] ), [Lecture Minutes] ) * 10
+		formatString: #,0.0
+		lineageTag: 1f139665-c404-418e-831e-2ded42de32a0
+
+	column lecture_no
+		dataType: int64
+		isHidden
+		lineageTag: c01ab6c6-c69e-4228-a309-f0524dbf117d
+		summarizeBy: none
+		sourceColumn: lecture_no
+
+	column minute_index
+		dataType: int64
+		isHidden
+		lineageTag: c69c521d-dee2-479a-b69a-c60ce37803ef
+		summarizeBy: none
+		sourceColumn: minute_index
+
+	column topic_key
+		dataType: int64
+		isHidden
+		lineageTag: c87cb4ee-bd4a-42af-9de7-8480b5a20f9e
+		summarizeBy: none
+		sourceColumn: topic_key
+
+	column topic_method
+		dataType: string
+		lineageTag: 874ae974-b9ca-44a4-9e05-015d03bc8ef8
+		summarizeBy: none
+		sourceColumn: topic_method
+
+	column words_spoken
+		dataType: int64
+		lineageTag: fc125321-3abd-489f-b12b-2a5b7e8dc678
+		summarizeBy: none
+		sourceColumn: words_spoken
+
+	column speech_sec
+		dataType: double
+		lineageTag: 5d9a2e26-8ced-4ed5-b956-2a3739027076
+		summarizeBy: none
+		sourceColumn: speech_sec
+
+	column speaking_rate_wpm
+		dataType: double
+		lineageTag: c4573338-5e41-49ae-b195-6a0f577737b2
+		summarizeBy: none
+		sourceColumn: speaking_rate_wpm
+
+	column slide_sec
+		dataType: int64
+		lineageTag: 8194048d-8ceb-4d59-a4c5-aa76b750aadc
+		summarizeBy: none
+		sourceColumn: slide_sec
+
+	column code_sec
+		dataType: int64
+		lineageTag: a5feebbc-1705-4248-893e-c61497a7db4d
+		summarizeBy: none
+		sourceColumn: code_sec
+
+	column speaker_sec
+		dataType: int64
+		lineageTag: e9c53890-0e7e-4996-9487-1cfde62c8728
+		summarizeBy: none
+		sourceColumn: speaker_sec
+
+	column other_sec
+		dataType: int64
+		lineageTag: 0b2a4d0f-a2d3-46d4-a056-73363a45ba97
+		summarizeBy: none
+		sourceColumn: other_sec
+
+	column slide_changes
+		dataType: int64
+		lineageTag: a188f2db-46ac-458f-b186-8468e10b7673
+		summarizeBy: none
+		sourceColumn: slide_changes
+
+	column slide_words_on_screen
+		dataType: int64
+		lineageTag: ead7903c-3ade-4db9-9291-e2aa9b92f544
+		summarizeBy: none
+		sourceColumn: slide_words_on_screen
+
+	column lecture_progress_pct
+		dataType: double
+		lineageTag: c862c866-96af-46c7-b0a3-9360fab74c79
+		summarizeBy: none
+		sourceColumn: lecture_progress_pct
+
+	column lecture_part
+		dataType: string
+		lineageTag: ac44e89a-f38a-4af8-a4a1-959ff7976e9d
+		summarizeBy: none
+		sourceColumn: lecture_part
+
+	partition fact_minute = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "\data\processed\fact_minute.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"lecture_no", Int64.Type}, {"minute_index", Int64.Type}, {"topic_key", Int64.Type}, {"topic_method", type text}, {"words_spoken", Int64.Type}, {"speech_sec", type number}, {"speaking_rate_wpm", type number}, {"slide_sec", Int64.Type}, {"code_sec", Int64.Type}, {"speaker_sec", Int64.Type}, {"other_sec", Int64.Type}, {"slide_changes", Int64.Type}, {"slide_words_on_screen", Int64.Type}, {"lecture_progress_pct", type number}, {"lecture_part", type text}}, "en-US")
+				in
+				    Typed
+

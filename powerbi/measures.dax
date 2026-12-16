@@ -1,0 +1,29 @@
+// LectureWise DAX measures. Create each one in Power BI Desktop: Modeling > New measure, on table fact_minute.
+// Base columns come from data/processed/fact_minute.csv (one row per lecture minute).
+
+Lecture Minutes = COUNTROWS ( fact_minute )
+
+Words Spoken = SUM ( fact_minute[words_spoken] )
+
+// Words per minute of actual speech (pauses and silence excluded).
+Speaking Rate (wpm) =
+DIVIDE ( [Words Spoken], SUM ( fact_minute[speech_sec] ) / 60 )
+
+// Pace relative to the same lecture's overall rate: positive = faster than usual.
+Pace vs Lecture Avg (wpm) =
+VAR rate = [Speaking Rate (wpm)]
+RETURN IF ( NOT ISBLANK ( rate ),
+    rate - CALCULATE ( [Speaking Rate (wpm)], REMOVEFILTERS ( dim_minute ), REMOVEFILTERS ( dim_topic ) ) )
+
+Topic Share % =
+DIVIDE ( [Lecture Minutes], CALCULATE ( [Lecture Minutes], REMOVEFILTERS ( dim_topic ) ) )
+
+Slide Screen Share % =
+VAR screen = SUM ( fact_minute[slide_sec] ) + SUM ( fact_minute[code_sec] )
+           + SUM ( fact_minute[speaker_sec] ) + SUM ( fact_minute[other_sec] )
+RETURN DIVIDE ( SUM ( fact_minute[slide_sec] ), screen )
+
+Code Demo Minutes = DIVIDE ( SUM ( fact_minute[code_sec] ), 60 )
+
+Slides per 10 Min =
+DIVIDE ( SUM ( fact_minute[slide_changes] ), [Lecture Minutes] ) * 10

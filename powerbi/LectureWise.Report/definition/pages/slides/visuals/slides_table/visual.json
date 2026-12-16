@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "slides_table",
+  "position": {
+    "x": 340,
+    "y": 20,
+    "z": 0,
+    "width": 920,
+    "height": 330,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "slides"
+                    }
+                  },
+                  "Property": "start_label"
+                }
+              },
+              "queryRef": "slides.start_label",
+              "nativeQueryRef": "start_label"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "slides"
+                    }
+                  },
+                  "Property": "title"
+                }
+              },
+              "queryRef": "slides.title",
+              "nativeQueryRef": "title"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "slides"
+                    }
+                  },
+                  "Property": "words"
+                }
+              },
+              "queryRef": "slides.words",
+              "nativeQueryRef": "words"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "slides"
+                    }
+                  },
+                  "Property": "on_screen_sec"
+                }
+              },
+              "queryRef": "slides.on_screen_sec",
+              "nativeQueryRef": "on_screen_sec"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "slides"
+                    }
+                  },
+                  "Property": "video_link"
+                }
+              },
+              "queryRef": "slides.video_link",
+              "nativeQueryRef": "video_link"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Slides (link opens the video at that second)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

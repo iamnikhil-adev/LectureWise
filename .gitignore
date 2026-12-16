@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Large or licensed media and model weights stay local; commit only small samples.
+data/raw/
+data/interim/
+models/*.pt
+models/*.pth
+powerbi/*/.pbi/localSettings.json
+powerbi/*/.pbi/cache.abf

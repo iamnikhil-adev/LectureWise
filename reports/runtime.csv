@@ -1,0 +1,7 @@
+stage,lecture_no,seconds,media_min
+asr_large-v3-turbo,11,176.5,51.5
+asr_large-v3-turbo,12,136.2,50.7
+asr_large-v3-turbo,13,133.2,49.9
+asr_large-v3-turbo,14,153.1,49.4
+asr_large-v3-turbo,15,199.0,44.7
+ocr_ppocrv5_mobile_cpu_228_slides,all,237.4,
