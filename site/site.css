@@ -178,5 +178,5 @@ h1 { font-size: clamp(3.5rem, 9vw, 8rem); line-height: 0.95; letter-spacing: -0.
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *:not(.splash):not(.splash *), *:not(.splash):not(.splash *)::before, *:not(.splash):not(.splash *)::after { animation: none !important; transition: none !important; }
 }

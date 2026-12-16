@@ -23,4 +23,9 @@
 @keyframes splash-word { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes splash-out { to { opacity: 0; visibility: hidden; transform: translateY(-12px); } }
 
-@media (prefers-reduced-motion: reduce) { .js .splash { display: none; } }
+/* Reduced motion: no movement, just a brief hold and a plain fade, so the splash still shows. */
+@media (prefers-reduced-motion: reduce) {
+  .js .splash { animation: splash-fade 300ms linear 900ms both !important; }
+  .js .splash__marks i, .js .splash__word { animation: none !important; }
+}
+@keyframes splash-fade { to { opacity: 0; visibility: hidden; } }
