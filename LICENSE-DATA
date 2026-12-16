@@ -1,0 +1,20 @@
+Lecture content and derived data
+
+The code in this repository is under the MIT License (see LICENSE). The
+lecture content is not: it belongs to MIT.
+
+Source: MIT OpenCourseWare 6.0002, Introduction to Computational Thinking and
+Data Science, Fall 2016, by Prof. Eric Grimson, Prof. John Guttag and
+Dr. Ana Bell. https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/
+
+That content, and everything derived from it in this repository
+(data/labels/, data/processed/, reports/ and docs/screenshots/), is shared
+under Creative Commons Attribution-NonCommercial-ShareAlike 4.0:
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Use it non-commercially, credit MIT OpenCourseWare, and share changes under
+the same terms. Videos, audio and slide PDFs are not redistributed.
+
+Third-party pieces keep their own licences: site/countup.js is a plain-JS
+port of the CountUp component from React Bits (MIT); the Fraunces and Hanken
+Grotesk fonts are under the SIL Open Font License.

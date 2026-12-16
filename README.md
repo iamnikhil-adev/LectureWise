@@ -212,5 +212,5 @@ Every figure below comes from `reports/metrics.csv`.
 ## Licence and credits
 
 - **Code:** [MIT](LICENSE).
-- **Lecture content and derived data:** lecture content © MIT, from MIT OpenCourseWare 6.0002 (Fall 2016), by Prof. Eric Grimson, Prof. John Guttag and Dr. Ana Bell, used under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The derived data, reports and screenshots are shared under the same licence: non-commercial use, with attribution. Videos are not redistributed.
+- **Lecture content and derived data:** lecture content © MIT, from MIT OpenCourseWare 6.0002 (Fall 2016), by Prof. Eric Grimson, Prof. John Guttag and Dr. Ana Bell, used under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (see [LICENSE-DATA](LICENSE-DATA)). The derived data, reports and screenshots are shared under the same licence: non-commercial use, with attribution. Videos are not redistributed.
 - **Third-party pieces:** the rolling counter is adapted from [React Bits](https://reactbits.dev) CountUp (MIT). Fonts: Fraunces and Hanken Grotesk (SIL Open Font License).
