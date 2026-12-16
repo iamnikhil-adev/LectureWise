@@ -1,0 +1,26 @@
+/* Splash: the wordmark over a row of minute marks that rise in turn, then the sheet lifts. About 1.3 s in all. */
+.splash { display: none; }
+.js .splash {
+  position: fixed; inset: 0; z-index: calc(var(--z-nav) + 100);
+  display: grid; place-items: center; align-content: center; gap: var(--space-lg);
+  background: var(--color-paper); color: var(--color-ink);
+  animation: splash-out 380ms var(--ease-out) 950ms both;
+}
+.splash__marks { display: flex; align-items: flex-end; gap: 4px; height: 56px; }
+.splash__marks i {
+  display: block; width: 6px; height: var(--h); border-radius: 1px; background: var(--color-cement);
+  transform-origin: bottom; animation: splash-rise 520ms var(--ease-out) calc(var(--i) * 45ms) both;
+}
+.splash__marks .s { background: var(--color-ocean); }
+.splash__marks .a { background: var(--color-accent); }
+.splash__word {
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(1.75rem, 4vw, 2.5rem); letter-spacing: -0.02em;
+  animation: splash-word 500ms var(--ease-out) 260ms both;
+}
+.splash.is-replay, .splash.is-replay * { animation-name: none; }
+
+@keyframes splash-rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes splash-word { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes splash-out { to { opacity: 0; visibility: hidden; transform: translateY(-12px); } }
+
+@media (prefers-reduced-motion: reduce) { .js .splash { display: none; } }

@@ -11,8 +11,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..700,50&family=Hanken+Grotesk:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site/site.css">
+<link rel="stylesheet" href="site/splash.css">
 </head>
 <body>
+<div class="splash" data-splash aria-hidden="true">
+  <div class="splash__marks"><i style="--h:38px;--i:0"></i><i class="s" style="--h:52px;--i:1"></i><i style="--h:30px;--i:2"></i><i class="s" style="--h:44px;--i:3"></i><i class="a" style="--h:56px;--i:4"></i><i style="--h:26px;--i:5"></i><i class="s" style="--h:48px;--i:6"></i><i style="--h:34px;--i:7"></i><i class="s" style="--h:42px;--i:8"></i></div>
+  <span class="splash__word">LectureWise</span>
+</div>
 <nav class="nav" aria-label="Main">
   <a class="wordmark" href="#top" aria-label="LectureWise home">LectureWise</a>
   <a class="nav__btn nav__btn--src" href="https://github.com/iamnikhil-adev/LectureWise">Source</a>
@@ -109,14 +114,25 @@
 </main>
 
 <footer class="footer wrap">
-  <p>Lectures from MIT OpenCourseWare 6.0002, Fall 2016, used under CC BY-NC-SA 4.0. Videos are not redistributed.</p>
-  <nav aria-label="Footer">
-    <a href="https://github.com/iamnikhil-adev/LectureWise">GitHub</a>
-    <a href="reports/LectureWise_dashboard.pdf">Dashboard PDF</a>
-    <a href="https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/">Course page</a>
-  </nav>
+  <div class="footer__credit">
+    <p>Lectures from MIT OpenCourseWare 6.0002, Fall 2016, used under CC BY-NC-SA 4.0. Videos are not redistributed.</p>
+    <p class="footer__by">Built by <a href="https://github.com/iamnikhil-adev">Nikhil Chandwani</a></p>
+  </div>
+  <div class="footer__links">
+    <nav aria-label="Project">
+      <a href="https://github.com/iamnikhil-adev/LectureWise">GitHub</a>
+      <a href="reports/LectureWise_dashboard.pdf">Dashboard PDF</a>
+      <a href="https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/">Course page</a>
+    </nav>
+    <nav aria-label="Contact">
+      <a href="https://www.linkedin.com/in/nikhil-chandwani/" rel="me noopener" target="_blank">LinkedIn</a>
+      <a href="https://www.instagram.com/i.am.nikhil._/" rel="me noopener" target="_blank">Instagram</a>
+      <a href="mailto:chandwani.n.m@gmail.com">chandwani.n.m@gmail.com</a>
+    </nav>
+  </div>
 </footer>
 
+<script src="site/splash.js"></script>
 <script src="site/minutes.js"></script>
 <script src="site/strip.js"></script>
 <script src="site/countup.js"></script>
