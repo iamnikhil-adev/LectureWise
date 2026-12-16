@@ -178,10 +178,10 @@ def textbox(vid: str, text: str, x, y, w, h, size="20pt", sub: str | None = None
 
 
 # Palette, from the project site (site/site.css, converted from OKLCH)
-PAPER, PAPER2, RULE, INK, MUTED = "#08120D", "#101B15", "#2D3932", "#E9E8E2", "#AEAFA6"
+PAPER, PAPER2, RULE, INK, MUTED = "#0B0C10", "#15161C", "#2E3038", "#E9E8E2", "#AEADA6"
 FLAMINGO = "#F78D9B"
 # topic order: fundamentals, distance, clustering, kNN, logistic, evaluation, statistical sins (the odd one), wrap-up, unassigned
-DATA_COLORS = ["#5AA2C6", "#67ACAC", "#5C8E67", "#D3BB8A", "#C18063", "#AA9DC5", FLAMINGO, "#AABF9F", "#6F7D84"]
+DATA_COLORS = ["#5AA2C6", "#67ACAC", "#B7B2A6", "#D3BB8A", "#C18063", "#AA9DC5", FLAMINGO, "#8FA0C9", "#6F7D84"]
 
 
 def solid(c: str) -> dict:
@@ -192,7 +192,7 @@ THEME = {
     "name": "LectureWiseField",
     "dataColors": DATA_COLORS,
     "background": PAPER, "foreground": INK, "tableAccent": FLAMINGO,
-    "good": "#5C8E67", "neutral": "#D3BB8A", "bad": FLAMINGO,
+    "good": "#67ACAC", "neutral": "#D3BB8A", "bad": FLAMINGO,
     "textClasses": {
         "callout": {"fontFace": "Georgia", "fontSize": 30, "color": INK},
         "title": {"fontFace": "Segoe UI", "fontSize": 12, "color": INK},
@@ -264,7 +264,7 @@ def state(sel: str, fill: str, text: str) -> list[dict]:
             {"properties": {"fontColor": color(text)}, "selector": {"id": sel}}]
 
 
-_NAV_STATES = [state("default", PAPER2, MUTED), state("hover", "#16231C", INK), state("selected", INK, PAPER)]
+_NAV_STATES = [state("default", PAPER2, MUTED), state("hover", "#1E2028", INK), state("selected", INK, PAPER)]
 NAV = {"pages": [{"properties": {"showHiddenPages": lit("false")}}],
        "fill": [s[0] for s in _NAV_STATES], "text": [s[1] for s in _NAV_STATES]}
 

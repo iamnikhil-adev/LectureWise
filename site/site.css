@@ -1,22 +1,22 @@
-/* Hallmark · v2.0.0 · theme: custom · idea: "a lecture you can see, one minute per mark" · vibe: "field journal at night, one flamingo pen" · paper forest-jet h160 (dark) / cement h95 (light) · accent flamingo h12 · faces Fraunces (by request, soft axis) / Hanken Grotesk · posture Full palette (field forest, data ocean, signal flamingo) · modes: dark+light · axes dark/roman-serif/chromatic-pink · hero: left head, real 248-minute strip as horizon · nav: floating glass pill, wordmark, mode, one action · footer: credit line under a hairline · job: read the project, open the dashboard */
+/* Hallmark · v2.0.0 · theme: custom · idea: "a lecture you can see, one minute per mark" · vibe: "ink-black reading room, one flamingo pen" · paper ink-jet h265 (dark) / cement h95 (light) · accent flamingo h12 · faces Fraunces (by request, soft axis) / Hanken Grotesk · posture Restrained (ink paper, cement speaker marks, ocean slide marks, signal flamingo) · modes: dark+light · axes dark/roman-serif/chromatic-pink · hero: left head, real 248-minute strip as horizon · nav: floating glass pill, wordmark, mode, one action · footer: credit line under a hairline · job: read the project, open the dashboard */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: P, a serif on dark is a known register; the flamingo signal and the real per-minute strip are what only this project has */
 /* Hallmark · dismissed 46a · every figure comes from reports/metrics.csv, measured by this project's own evaluation */
 /* Hallmark · dismissed 29 · liquid glass was asked for by name; it sits only on the floating nav, over the moving strip and screenshots, never behind body text */
 /* Hallmark · dismissed 25 · .ledger__pin p and .statement p are captions of one and two short sentences, allowed from 28ch */
 :root {
   color-scheme: dark;
-  --color-paper: oklch(17% 0.018 160);
-  --color-paper-2: oklch(21% 0.02 160);
-  --color-paper-3: oklch(24% 0.022 160);
-  --color-rule: oklch(33% 0.02 160);
-  --color-ink: oklch(93% 0.008 100);
-  --color-muted: oklch(75% 0.012 110);
+  --color-paper: oklch(15.5% 0.008 265);
+  --color-paper-2: oklch(19.5% 0.01 265);
+  --color-paper-3: oklch(23% 0.012 265);
+  --color-rule: oklch(32% 0.012 265);
+  --color-ink: oklch(93% 0.004 95);
+  --color-muted: oklch(74% 0.008 95);
   --color-ocean: oklch(68% 0.09 232);
-  --color-moss: oklch(60% 0.08 150);
+  --color-cement: oklch(70% 0.012 95);
   --color-accent: oklch(76% 0.13 12);
   --color-accent-ink: oklch(20% 0.03 12);
   --color-focus: oklch(78% 0.15 12);
-  --color-glass: oklch(24% 0.02 160 / 0.6);
+  --color-glass: oklch(23% 0.012 265 / 0.6);
   --color-glass-edge: oklch(95% 0.01 100 / 0.12);
   --font-display: "Fraunces", ui-serif, Georgia, serif;
   --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
@@ -32,15 +32,15 @@
   --color-paper-2: oklch(87% 0.008 95);
   --color-paper-3: oklch(84% 0.009 95);
   --color-rule: oklch(76% 0.008 95);
-  --color-ink: oklch(19% 0.014 160);
-  --color-muted: oklch(41% 0.014 150);
+  --color-ink: oklch(18% 0.01 265);
+  --color-muted: oklch(41% 0.01 265);
   --color-ocean: oklch(52% 0.1 235);
-  --color-moss: oklch(50% 0.07 150);
+  --color-cement: oklch(58% 0.01 95);
   --color-accent: oklch(66% 0.16 12);
   --color-accent-ink: oklch(17% 0.03 12);
   --color-focus: oklch(56% 0.18 12);
   --color-glass: oklch(95% 0.005 95 / 0.62);
-  --color-glass-edge: oklch(19% 0.014 160 / 0.1);
+  --color-glass-edge: oklch(18% 0.01 265 / 0.1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -83,11 +83,11 @@ h1 { font-size: clamp(3.5rem, 9vw, 8rem); line-height: 0.95; letter-spacing: -0.
 /* the strip: real data, one bar per minute */
 .strip { position: relative; margin: 0; }
 .strip svg { display: block; width: 100%; height: clamp(120px, 17vw, 210px); }
-.m-s { fill: var(--color-ocean); } .m-p { fill: var(--color-moss); opacity: 0.6; } .m-c { fill: var(--color-accent); } .m-o { fill: var(--color-muted); }
+.m-s { fill: var(--color-ocean); } .m-p { fill: var(--color-cement); opacity: 0.55; } .m-c { fill: var(--color-accent); } .m-o { fill: var(--color-muted); }
 .strip__head { display: flex; justify-content: space-between; gap: var(--space-lg); flex-wrap: wrap; border-top: 1px solid var(--color-rule); padding-top: var(--space-sm); color: var(--color-muted); font-size: 0.9375rem; }
 .legend { display: flex; gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
 .legend i { display: inline-block; width: 10px; height: 10px; margin-right: var(--space-xs); border-radius: 2px; }
-.k-s { background: var(--color-ocean); } .k-p { background: var(--color-moss); } .k-c { background: var(--color-accent); }
+.k-s { background: var(--color-ocean); } .k-p { background: var(--color-cement); } .k-c { background: var(--color-accent); }
 .strip__tip { min-height: 1.6em; color: var(--color-ink); }
 .strip::after { content: ""; position: absolute; top: 0; height: clamp(120px, 17vw, 210px); left: var(--tip-x, 0); width: 1px; background: var(--color-ink); opacity: 0; transition: opacity var(--dur-micro) var(--ease-out); pointer-events: none; }
 .strip.is-reading::after { opacity: 1; }
@@ -106,7 +106,7 @@ h1 { font-size: clamp(3.5rem, 9vw, 8rem); line-height: 0.95; letter-spacing: -0.
 .lectures { display: grid; gap: var(--space-2xl); margin: 0; padding: 0; list-style: none; }
 .lecture h3 { font-size: 1.625rem; letter-spacing: -0.02em; }
 .lecture__meta { display: flex; justify-content: space-between; gap: var(--space-md); color: var(--color-muted); font-size: 0.9375rem; margin: var(--space-2xs) 0 var(--space-sm); }
-.lecture__meta b { color: var(--color-ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.lecture__meta b { color: var(--color-ink); font-weight: 700; font-variant-numeric: tabular-nums; --count-nudge: -0.23em; }
 .lecture .strip svg { height: 88px; }
 .lecture .strip::after { height: 88px; }
 .lecture .strip__tip { display: block; color: var(--color-muted); font-size: 0.9375rem; margin-top: var(--space-xs); }
@@ -139,6 +139,10 @@ h1 { font-size: clamp(3.5rem, 9vw, 8rem); line-height: 0.95; letter-spacing: -0.
 .js .panel[hidden] { display: none; }
 .js .panel:not([hidden]) img { animation: fade var(--dur-short) var(--ease-out); }
 @keyframes fade { from { opacity: 0.4; } to { opacity: 1; } }
+
+/* rolling counter (site/countup.js): one 1.1em window per digit, the column of digits slides through it */
+.count__slot { display: inline-block; height: 1.1em; line-height: 1.1em; overflow: clip; vertical-align: bottom; position: relative; top: var(--count-nudge, 0.083em); font-variant-numeric: tabular-nums; }
+.count__col { display: block; width: 1ch; word-break: break-all; will-change: transform; }
 
 /* cleaning statement */
 .statement { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; background: var(--color-paper-2); border-radius: var(--radius); padding: var(--space-3xl) clamp(var(--space-lg), 5vw, var(--space-3xl)); }

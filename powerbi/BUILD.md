@@ -25,7 +25,7 @@ layout edits you want to keep in the script, not in Desktop.
 ## Pages
 
 A page navigator across the top of every page links the five main pages. The theme (`LectureWiseField`,
-dark forest paper, one flamingo accent for "Statistical sins") matches the project site.
+ink-black paper, one flamingo accent for "Statistical sins") matches the project site.
 
 - **Overview**: KPI cards, minutes by topic, speaking rate by lecture.
 - **Topic coverage**: minutes per topic per lecture, share of time by topic, minute-by-minute topic timeline,

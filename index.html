@@ -49,11 +49,11 @@
         <p class="muted">187 words a minute in the opener, 119 to 125 in the four after it.</p>
       </div>
       <ol class="lectures">
-        <li class="lecture"><h3>Introduction to machine learning</h3><p class="lecture__meta"><span>Lecture 11, 51.5 min</span><span><b>187</b> wpm</span></p><figure class="strip" data-strip data-lecture="11"><figcaption class="strip__tip" data-strip-tip aria-live="polite">Point at a minute to read it.</figcaption></figure></li>
-        <li class="lecture"><h3>Clustering</h3><p class="lecture__meta"><span>Lecture 12, 50.7 min</span><span><b>119</b> wpm</span></p><figure class="strip" data-strip data-lecture="12"><figcaption class="strip__tip" data-strip-tip aria-live="polite"></figcaption></figure></li>
-        <li class="lecture"><h3>Classification</h3><p class="lecture__meta"><span>Lecture 13, 49.9 min</span><span><b>125</b> wpm</span></p><figure class="strip" data-strip data-lecture="13"><figcaption class="strip__tip" data-strip-tip aria-live="polite"></figcaption></figure></li>
-        <li class="lecture"><h3>Classification and statistical sins</h3><p class="lecture__meta"><span>Lecture 14, 49.4 min</span><span><b>122</b> wpm</span></p><figure class="strip" data-strip data-lecture="14"><figcaption class="strip__tip" data-strip-tip aria-live="polite"></figcaption></figure></li>
-        <li class="lecture"><h3>Statistical sins and wrap-up</h3><p class="lecture__meta"><span>Lecture 15, 44.7 min</span><span><b>124</b> wpm</span></p><figure class="strip" data-strip data-lecture="15"><figcaption class="strip__tip" data-strip-tip aria-live="polite"></figcaption></figure></li>
+        <li class="lecture"><h3>Introduction to machine learning</h3><p class="lecture__meta"><span>Lecture 11, 51.5 min</span><span><b data-count>187</b> wpm</span></p><figure class="strip" data-strip data-lecture="11"><figcaption class="strip__tip" data-strip-tip aria-live="polite">Point at a minute to read it.</figcaption></figure></li>
+        <li class="lecture"><h3>Clustering</h3><p class="lecture__meta"><span>Lecture 12, 50.7 min</span><span><b data-count>119</b> wpm</span></p><figure class="strip" data-strip data-lecture="12"><figcaption class="strip__tip" data-strip-tip aria-live="polite"></figcaption></figure></li>
+        <li class="lecture"><h3>Classification</h3><p class="lecture__meta"><span>Lecture 13, 49.9 min</span><span><b data-count>125</b> wpm</span></p><figure class="strip" data-strip data-lecture="13"><figcaption class="strip__tip" data-strip-tip aria-live="polite"></figcaption></figure></li>
+        <li class="lecture"><h3>Classification and statistical sins</h3><p class="lecture__meta"><span>Lecture 14, 49.4 min</span><span><b data-count>122</b> wpm</span></p><figure class="strip" data-strip data-lecture="14"><figcaption class="strip__tip" data-strip-tip aria-live="polite"></figcaption></figure></li>
+        <li class="lecture"><h3>Statistical sins and wrap-up</h3><p class="lecture__meta"><span>Lecture 15, 44.7 min</span><span><b data-count>124</b> wpm</span></p><figure class="strip" data-strip data-lecture="15"><figcaption class="strip__tip" data-strip-tip aria-live="polite"></figcaption></figure></li>
       </ol>
     </div>
   </section>
@@ -92,7 +92,7 @@
 
   <section class="section wrap" id="cleaning">
     <div class="statement">
-      <h2>4,423 lines in, 2,647 out.</h2>
+      <h2><span data-count>4,423</span> lines in, <span data-count>2,647</span> out.</h2>
       <p>OCR lines after dropping footers, low-confidence reads and fragments. Every rule writes its row counts to a log.</p>
     </div>
   </section>
@@ -118,6 +118,7 @@
 
 <script src="site/minutes.js"></script>
 <script src="site/strip.js"></script>
+<script src="site/countup.js"></script>
 <script>
   const root = document.documentElement, t = document.querySelector("[data-mode-toggle]");
   const label = () => { const next = root.dataset.mode === "dark" ? "light" : "dark"; t.textContent = next[0].toUpperCase() + next.slice(1); t.setAttribute("aria-label", "Switch to " + next + " mode"); };
