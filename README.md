@@ -136,11 +136,41 @@ Publishing to the web needs a paid licence, so the report is shared as a [PDF ex
 
 ## How it works
 
-```
-YouTube video ─┬─ audio ──► faster-whisper (GPU) ──► transcript ─┐
-               │                                                 ├─► clean.py ─► build_model.py ─► star schema ─► Power BI
-               └─ frames ─► MobileNetV3 classifier ─► slides ────┤                                     │
-                              └► PaddleOCR (1 frame per slide) ──┘                         evaluate.py ┘ (vs MIT transcripts and PDFs)
+```mermaid
+flowchart LR
+    SRC[("MIT OCW 6.0002<br/>5 lectures, 4.1 h")]
+
+    subgraph HEAR["Hear"]
+        A["Audio"] --> W["faster-whisper large-v3-turbo<br/>RTX 5070, 18.5× real time"]
+    end
+    subgraph SEE["See"]
+        F["2,955 frames<br/>1 every 5 s"] --> C["MobileNetV3 classifier<br/>slide · code · speaker · other"]
+    end
+    subgraph READ["Read"]
+        G["228 slide groups"] --> O["PaddleOCR PP-OCRv5<br/>1 frame per slide, CPU"]
+    end
+
+    SRC --> A
+    SRC --> F
+    C -- "slide frames" --> G
+
+    W -- "4,252 segments" --> CL["clean.py<br/>logged rules, 40.8% → 0% bad rows"]
+    O -- "4,423 lines" --> CL
+    CL --> M["build_model.py<br/>topics + star schema"]
+    M --> PBI["Power BI<br/>5 pages + tooltip + drill-through"]
+    M --> WEB["Project page<br/>GitHub Pages"]
+
+    REF[("MIT human transcripts<br/>+ slide PDFs")] --> EV["evaluate.py"]
+    W -. "WER 3.54%" .-> EV
+    C -. "99.7% accuracy" .-> EV
+    O -. "titles 99.7% chars" .-> EV
+    EV --> MET["reports/metrics.csv"]
+    MET --> PBI
+
+    classDef ref fill:#15161C,stroke:#AEADA6,color:#E9E8E2
+    classDef out fill:#F78D9B,stroke:#F78D9B,color:#0B0C10
+    class SRC,REF ref
+    class PBI,WEB out
 ```
 
 | Step | Script | Output |
