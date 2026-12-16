@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LectureWise, direction C: Cement</title>
+<meta name="description" content="Direction study C for the LectureWise project page: cement, jet and forest with one Klein blue signal, light and dark.">
+<script>document.documentElement.dataset.mode = localStorage.getItem("lw-mode") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..700,50&family=Onest:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · v2.0.0 · theme: custom · idea: "a lab notebook poured in concrete, one blue pen" · vibe: "brutalist reading room, soft serif, one ink" · paper cement h95 · accent Klein blue h264 · faces Fraunces (by request, soft axis) / Onest · posture Full palette (cement paper, forest field, Klein signal) · modes: light+dark · axes light/roman-serif/chromatic-blue · hero: oversized serif across the full measure */
+/* Hallmark · pre-emit critique: P5 H4 E4 S4 R4 V5 · weakest: S, a serif hero could front any study; the forest band carrying the real strip makes it this one */
+:root {
+  color-scheme: light dark;
+  --color-paper: oklch(90% 0.006 95);
+  --color-paper-2: oklch(86% 0.008 95);
+  --color-rule: oklch(76% 0.008 95);
+  --color-ink: oklch(19% 0.012 160);
+  --color-muted: oklch(42% 0.012 150);
+  --color-field: oklch(30% 0.05 160);
+  --color-field-ink: oklch(92% 0.01 120);
+  --color-field-muted: oklch(78% 0.03 140);
+  --color-ocean: oklch(72% 0.08 230);
+  --color-moss: oklch(58% 0.06 150);
+  --color-accent: oklch(48% 0.22 264);
+  --color-accent-ink: oklch(97% 0.01 264);
+  --color-focus: oklch(50% 0.21 264);
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-body: "Onest", ui-sans-serif, system-ui, sans-serif;
+  --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-short: 220ms;
+}
+[data-mode="dark"] {
+  --color-paper: oklch(16% 0.01 160);
+  --color-paper-2: oklch(20% 0.012 160);
+  --color-rule: oklch(31% 0.012 160);
+  --color-ink: oklch(93% 0.006 95);
+  --color-muted: oklch(74% 0.01 110);
+  --color-field: oklch(24% 0.045 160);
+  --color-accent: oklch(66% 0.17 264);
+  --color-accent-ink: oklch(16% 0.03 264);
+  --color-focus: oklch(70% 0.17 264);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font: 400 1.0625rem/1.6 var(--font-body); font-synthesis: none; -webkit-font-smoothing: antialiased; }
+[data-mode="dark"] body { font-weight: 400; }
+.wrap { max-width: 1360px; margin-inline: auto; padding-inline: clamp(var(--space-md), 5vw, var(--space-3xl)); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+.nav { display: flex; justify-content: space-between; align-items: center; padding-block: var(--space-lg); border-bottom: 1px solid var(--color-rule); }
+.wordmark { font-family: var(--font-display); font-weight: 600; font-size: 1.375rem; text-decoration: none; letter-spacing: -0.01em; }
+.nav__end { display: flex; gap: var(--space-lg); align-items: center; }
+.mode { min-height: 44px; padding-inline: var(--space-md); border: 1px solid var(--color-rule); border-radius: 6px; background: transparent; color: var(--color-ink); font: inherit; font-size: 0.9375rem; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+.mode:hover { background: var(--color-paper-2); }
+.mode:active { transform: translateY(1px); }
+
+.hero { min-height: calc(100svh - 92px); display: grid; align-content: center; gap: var(--space-xl); padding-block: var(--space-2xl); }
+h1, h2 { font-family: var(--font-display); font-weight: 300; overflow-wrap: break-word; min-width: 0; text-wrap: balance; margin: 0; font-variation-settings: "SOFT" 50; }
+h1 { font-size: clamp(3.5rem, 10vw, 9rem); line-height: 0.94; letter-spacing: -0.035em; max-width: 13ch; }
+.hero__row { display: flex; justify-content: space-between; align-items: end; gap: var(--space-xl); flex-wrap: wrap; }
+.lede { margin: 0; max-width: 40ch; font-size: 1.1875rem; color: var(--color-muted); }
+.btn { display: inline-flex; align-items: center; min-height: 52px; padding-inline: var(--space-xl); border-radius: 6px; background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; text-decoration: none; white-space: nowrap; transition: transform var(--dur-short) var(--ease-out); }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: none; }
+
+.field { background: var(--color-field); color: var(--color-field-ink); padding-block: var(--space-3xl); }
+.field h2 { font-size: clamp(2.25rem, 4.5vw, 4rem); line-height: 1.02; max-width: 18ch; margin-bottom: var(--space-xl); }
+.strip { position: relative; margin: 0; }
+.strip svg { display: block; width: 100%; height: clamp(140px, 20vw, 240px); }
+.m-s { fill: var(--color-ocean); } .m-p { fill: var(--color-moss); } .m-c { fill: var(--color-accent-ink); } .m-o { fill: var(--color-field-muted); }
+.strip__tip { display: block; min-height: 1.6em; margin-top: var(--space-sm); color: var(--color-field-muted); font-size: 0.9375rem; }
+
+.index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding-block: var(--space-3xl) var(--space-4xl); }
+.index div { border-top: 1px solid var(--color-ink); padding: var(--space-md) var(--space-lg) 0 0; display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.index dd { margin: 0 0 var(--space-xs); font-family: var(--font-display); font-weight: 300; font-size: clamp(2.5rem, 4.5vw, 4rem); line-height: 1; font-variant-numeric: tabular-nums lining-nums; letter-spacing: -0.03em; }
+.index dt { color: var(--color-muted); font-size: 0.9375rem; max-width: 22ch; }
+@media (max-width: 60rem) { .index { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); } }
+
+/* the one scroll pattern: the field heading wipes in, scrubbed by scroll */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
+    .field h2 { animation: wipe linear both; animation-timeline: view(); animation-range: entry 20% cover 40%; }
+    @keyframes wipe { from { clip-path: inset(0 100% 0 0); transform: translateX(-0.2em); } to { clip-path: inset(0 0 0 0); transform: none; } }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .btn, .mode { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="wordmark" href="#top" aria-label="LectureWise home">LectureWise</a>
+    <div class="nav__end">
+      <a href="https://github.com/iamnikhil-adev/LectureWise">Source</a>
+      <button class="mode" type="button" data-mode-toggle aria-label="Switch colour mode">Dark</button>
+    </div>
+  </nav>
+  <main id="top">
+    <section class="hero">
+      <h1>What a lecture says, shows and spends.</h1>
+      <div class="hero__row">
+        <p class="lede">Speech, slides and screen time from five MIT lectures, cleaned into one model.</p>
+        <a class="btn" href="../../reports/LectureWise_dashboard.pdf">Open the dashboard</a>
+      </div>
+    </section>
+  </main>
+</div>
+<section class="field">
+  <div class="wrap">
+    <h2>64% of the time the camera was on the speaker.</h2>
+    <figure class="strip" data-strip>
+      <figcaption class="strip__tip" data-strip-tip aria-live="polite">All 248 minutes. Blue is a slide, green the speaker, pale is code.</figcaption>
+    </figure>
+  </div>
+</section>
+<div class="wrap">
+  <dl class="index">
+    <div><dt>word error rate against MIT captions</dt><dd>3.54%</dd></div>
+    <div><dt>frame classifier accuracy</dt><dd>99.7%</dd></div>
+    <div><dt>slide titles read exactly</dt><dd>93.8%</dd></div>
+    <div><dt>faster than real time</dt><dd>18.5×</dd></div>
+  </dl>
+</div>
+<script src="../minutes.js"></script>
+<script src="../strip.js"></script>
+<script>
+  const t = document.querySelector("[data-mode-toggle]");
+  const label = () => (t.textContent = document.documentElement.dataset.mode === "dark" ? "Light" : "Dark");
+  label();
+  t.addEventListener("click", () => { const m = document.documentElement.dataset.mode === "dark" ? "light" : "dark"; document.documentElement.dataset.mode = m; localStorage.setItem("lw-mode", m); label(); });
+</script>
+</body>
+</html>

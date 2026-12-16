@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LectureWise, direction B: Tidewater</title>
+<meta name="description" content="Direction study B for the LectureWise project page: ocean, sea glass and one brass signal.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@500,700&f[]=switzer@400,600&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · v2.0.0 · theme: custom · idea: "every lecture is a tide line; read five of them stacked" · vibe: "harbour chart at night, brass instruments" · paper abyssal ocean h235 · accent brass h92 · faces Clash Grotesk / Switzer · posture Committed (ocean field, brass signal) · axes dark/grotesk-sans/chromatic-yellow · hero: wide head over a pinned ledger */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: P, a grotesk on navy is a known look; brass and the per-lecture ledger make it this project's */
+:root {
+  --color-paper: oklch(16% 0.028 238);
+  --color-paper-2: oklch(20% 0.03 238);
+  --color-rule: oklch(31% 0.03 230);
+  --color-ink: oklch(95% 0.012 200);
+  --color-muted: oklch(76% 0.035 190);
+  --color-glass: oklch(28% 0.03 230 / 0.55);
+  --color-glass-edge: oklch(90% 0.02 200 / 0.14);
+  --color-seaglass: oklch(80% 0.07 172);
+  --color-tide: oklch(56% 0.06 225);
+  --color-accent: oklch(83% 0.14 92);
+  --color-accent-ink: oklch(22% 0.04 92);
+  --color-focus: oklch(85% 0.16 92);
+  --font-display: "Clash Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Switzer", ui-sans-serif, system-ui, sans-serif;
+  --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-short: 220ms;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font: 400 1.0625rem/1.6 var(--font-body); font-synthesis: none; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1360px; margin-inline: auto; padding-inline: clamp(var(--space-md), 5vw, var(--space-3xl)); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+/* liquid glass: only on the floating nav, where something actually moves underneath it */
+.nav { position: fixed; z-index: 300; top: var(--space-md); left: 50%; transform: translateX(-50%); display: flex; gap: var(--space-lg); align-items: center; padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-lg); border-radius: 999px; background: var(--color-glass); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); box-shadow: inset 0 0 0 1px var(--color-glass-edge), inset 0 1px 0 var(--color-glass-edge); }
+.wordmark { font-family: var(--font-display); font-weight: 700; text-decoration: none; }
+.nav__link { min-height: 40px; display: inline-flex; align-items: center; padding-inline: var(--space-md); border-radius: 999px; background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; text-decoration: none; white-space: nowrap; transition: transform var(--dur-short) var(--ease-out); }
+.nav__link:hover { transform: translateY(-1px); }
+.nav__link:active { transform: none; }
+
+.hero { min-height: 100svh; display: grid; align-content: end; padding-block: var(--space-4xl) var(--space-3xl); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; overflow-wrap: break-word; min-width: 0; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(3.5rem, 9.5vw, 8.5rem); line-height: 0.95; letter-spacing: -0.01em; max-width: 12ch; }
+.hero__foot { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-xl); align-items: end; margin-top: var(--space-xl); }
+.lede { margin: 0; max-width: 40ch; color: var(--color-muted); font-size: 1.1875rem; }
+.hero__stats { display: flex; gap: var(--space-xl); margin: 0; justify-content: flex-end; }
+.hero__stats dd { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 2.5rem; line-height: 1; font-variant-numeric: tabular-nums; color: var(--color-accent); }
+.hero__stats dt { color: var(--color-muted); font-size: 0.9375rem; }
+.hero__stats div { display: flex; flex-direction: column-reverse; }
+
+/* the one scroll pattern: sticky diptych, the claim holds while the five lectures pass */
+.ledger { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-2xl); padding-block: var(--space-3xl) var(--space-4xl); border-top: 1px solid var(--color-rule); }
+.ledger__pin { position: sticky; top: 112px; align-self: start; }
+.ledger__pin h2 { font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.05; max-width: 14ch; }
+.ledger__pin p { color: var(--color-muted); max-width: 32ch; }
+.lectures { display: grid; gap: var(--space-2xl); margin: 0; padding: 0; list-style: none; }
+.lecture h3 { font-size: 1.375rem; }
+.lecture__meta { color: var(--color-muted); font-size: 0.9375rem; margin: 0 0 var(--space-sm); }
+.strip { position: relative; margin: 0; }
+.strip svg { display: block; width: 100%; height: 96px; }
+.m-s { fill: var(--color-seaglass); } .m-p { fill: var(--color-tide); } .m-c { fill: var(--color-accent); } .m-o { fill: var(--color-muted); }
+.strip__tip { display: block; min-height: 1.6em; color: var(--color-muted); font-size: 0.9375rem; }
+@media (max-width: 60rem) { .ledger, .hero__foot { grid-template-columns: minmax(0, 1fr); } .ledger__pin { position: static; } .hero__stats { justify-content: flex-start; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
+    .lecture { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    @keyframes rise { from { opacity: 0.25; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .nav__link { transition: none; } }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="wordmark" href="#top" aria-label="LectureWise home">LectureWise</a>
+  <a class="nav__link" href="../../reports/LectureWise_dashboard.pdf">Dashboard PDF</a>
+</nav>
+<main id="top" class="wrap">
+  <section class="hero">
+    <h1>Lectures, measured in minutes.</h1>
+    <div class="hero__foot">
+      <p class="lede">Five MIT machine learning lectures, transcribed, read off the screen and modelled for Power BI.</p>
+      <dl class="hero__stats">
+        <div><dt>word error rate</dt><dd>3.54%</dd></div>
+        <div><dt>frames classified</dt><dd>99.7%</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="ledger">
+    <div class="ledger__pin">
+      <h2>Lecture 11 ran 1.5 times faster.</h2>
+      <p>187 words a minute in the opener, 119 to 125 in the four after it. Each bar is one minute.</p>
+    </div>
+    <ol class="lectures">
+      <li class="lecture"><h3>Introduction to machine learning</h3><p class="lecture__meta">Lecture 11, 51.5 minutes</p><figure class="strip" data-strip data-lecture="11"><figcaption class="strip__tip" data-strip-tip aria-live="polite">Hover a minute to read it.</figcaption></figure></li>
+      <li class="lecture"><h3>Clustering</h3><p class="lecture__meta">Lecture 12, 50.7 minutes</p><figure class="strip" data-strip data-lecture="12"><figcaption class="strip__tip" data-strip-tip aria-live="polite"></figcaption></figure></li>
+      <li class="lecture"><h3>Classification</h3><p class="lecture__meta">Lecture 13, 49.9 minutes</p><figure class="strip" data-strip data-lecture="13"><figcaption class="strip__tip" data-strip-tip aria-live="polite"></figcaption></figure></li>
+      <li class="lecture"><h3>Classification and statistical sins</h3><p class="lecture__meta">Lecture 14, 49.4 minutes</p><figure class="strip" data-strip data-lecture="14"><figcaption class="strip__tip" data-strip-tip aria-live="polite"></figcaption></figure></li>
+      <li class="lecture"><h3>Statistical sins and wrap-up</h3><p class="lecture__meta">Lecture 15, 44.7 minutes</p><figure class="strip" data-strip data-lecture="15"><figcaption class="strip__tip" data-strip-tip aria-live="polite"></figcaption></figure></li>
+    </ol>
+  </section>
+</main>
+<script src="../minutes.js"></script>
+<script src="../strip.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LectureWise: five MIT lectures, read minute by minute</title>
+<meta name="description" content="Speech recognition, a frame classifier and slide OCR turn five MIT 6.0002 lectures into a cleaned star schema and a Power BI dashboard.">
+<script>document.documentElement.dataset.mode = localStorage.getItem("lw-mode") || "dark"; document.documentElement.classList.add("js");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..700,50&family=Hanken+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="wordmark" href="#top" aria-label="LectureWise home">LectureWise</a>
+  <a class="nav__btn nav__btn--src" href="https://github.com/iamnikhil-adev/LectureWise">Source</a>
+  <button class="nav__btn" type="button" data-mode-toggle aria-label="Switch to light mode">Light</button>
+  <a class="nav__btn nav__btn--go" href="reports/LectureWise_dashboard.pdf">Dashboard</a>
+</nav>
+
+<main id="top">
+  <section class="hero wrap">
+    <div class="hero__text">
+      <h1>Five lectures, read by machine.</h1>
+      <p class="lede">MIT 6.0002 turned into searchable data and a Power BI dashboard.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="reports/LectureWise_dashboard.pdf">Open the dashboard</a>
+        <a class="btn btn--quiet" href="https://github.com/iamnikhil-adev/LectureWise">Read the code</a>
+      </div>
+    </div>
+    <figure class="strip" data-strip>
+      <figcaption class="strip__head">
+        <ul class="legend">
+          <li><i class="k-s"></i>Slide</li>
+          <li><i class="k-p"></i>Speaker</li>
+          <li><i class="k-c"></i>Code</li>
+        </ul>
+        <span class="strip__tip" data-strip-tip aria-live="polite">248 minutes, one bar each. Height is speaking pace.</span>
+      </figcaption>
+      <noscript><img src="reports/powerbi_topic_coverage.jpg" width="1457" height="812" alt="Power BI page: minutes per topic across the five lectures"></noscript>
+    </figure>
+  </section>
+
+  <section class="section wrap" id="lectures">
+    <div class="ledger">
+      <div class="ledger__pin">
+        <h2>Lecture 11 ran 1.5 times faster.</h2>
+        <p class="muted">187 words a minute in the opener, 119 to 125 in the four after it.</p>
+      </div>
+      <ol class="lectures">
+        <li class="lecture"><h3>Introduction to machine learning</h3><p class="lecture__meta"><span>Lecture 11, 51.5 min</span><span><b>187</b> wpm</span></p><figure class="strip" data-strip data-lecture="11"><figcaption class="strip__tip" data-strip-tip aria-live="polite">Point at a minute to read it.</figcaption></figure></li>
+        <li class="lecture"><h3>Clustering</h3><p class="lecture__meta"><span>Lecture 12, 50.7 min</span><span><b>119</b> wpm</span></p><figure class="strip" data-strip data-lecture="12"><figcaption class="strip__tip" data-strip-tip aria-live="polite"></figcaption></figure></li>
+        <li class="lecture"><h3>Classification</h3><p class="lecture__meta"><span>Lecture 13, 49.9 min</span><span><b>125</b> wpm</span></p><figure class="strip" data-strip data-lecture="13"><figcaption class="strip__tip" data-strip-tip aria-live="polite"></figcaption></figure></li>
+        <li class="lecture"><h3>Classification and statistical sins</h3><p class="lecture__meta"><span>Lecture 14, 49.4 min</span><span><b>122</b> wpm</span></p><figure class="strip" data-strip data-lecture="14"><figcaption class="strip__tip" data-strip-tip aria-live="polite"></figcaption></figure></li>
+        <li class="lecture"><h3>Statistical sins and wrap-up</h3><p class="lecture__meta"><span>Lecture 15, 44.7 min</span><span><b>124</b> wpm</span></p><figure class="strip" data-strip data-lecture="15"><figcaption class="strip__tip" data-strip-tip aria-live="polite"></figcaption></figure></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section wrap" id="pipeline">
+    <h2>Hear, see, read, clean, model.</h2>
+    <p class="section__lead">Each stage is scored against something the course published.</p>
+    <table class="table">
+      <thead><tr><th scope="col">Stage</th><th scope="col">How</th><th scope="col">Measured</th></tr></thead>
+      <tbody>
+        <tr><td>Hear</td><td>Whisper large-v3-turbo on a laptop GPU, checked against MIT’s captions</td><td>3.54%<small>word error rate</small></td></tr>
+        <tr><td>See</td><td>MobileNetV3-Small fine-tuned on 327 frames, tested one lecture held out at a time</td><td>99.7%<small>frames right</small></td></tr>
+        <tr><td>Read</td><td>PaddleOCR on one frame per slide, checked against the lecture PDFs</td><td>93.8%<small>titles exact</small></td></tr>
+        <tr><td>Clean</td><td>Logged pandas rules for boilerplate, duplicates, footers and names</td><td>0%<small>rows failing checks</small></td></tr>
+        <tr><td>Model</td><td>Star schema of seven tables, one fact row per lecture minute</td><td>248<small>minute rows</small></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section wrap" id="dashboard">
+    <h2>Five pages in Power BI.</h2>
+    <p class="section__lead">Built as a PBIP project from code. Hovering a minute opens a tooltip page; right-clicking a lecture drills through to its own page.</p>
+    <div class="tabs" role="tablist" aria-label="Dashboard pages">
+      <button class="tab" type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Topic coverage</button>
+      <button class="tab" type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Overview</button>
+      <button class="tab" type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Pace</button>
+      <button class="tab" type="button" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Slides and transcript</button>
+      <button class="tab" type="button" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">Pipeline quality</button>
+    </div>
+    <figure class="panel" role="tabpanel" id="p1" aria-labelledby="t1"><img src="reports/powerbi_topic_coverage.jpg" width="1457" height="812" alt="Power BI page: minutes per topic across the five lectures"><figcaption>Which lecture spent how long on each topic, from keyword rules over speech and slide text.</figcaption></figure>
+    <figure class="panel" role="tabpanel" id="p2" aria-labelledby="t2"><img src="reports/powerbi_overview.jpg" width="1457" height="812" alt="Power BI overview page with headline cards, minutes by topic and pace by lecture" loading="lazy"><figcaption>Headline cards, minutes by topic and speaking rate by lecture.</figcaption></figure>
+    <figure class="panel" role="tabpanel" id="p3" aria-labelledby="t3"><img src="reports/powerbi_pace.jpg" width="1457" height="812" alt="Power BI page: speaking pace by topic against each lecture's average" loading="lazy"><figcaption>Pace against each lecture’s own average: fundamentals run 20 to 30 wpm faster.</figcaption></figure>
+    <figure class="panel" role="tabpanel" id="p4" aria-labelledby="t4"><img src="reports/powerbi_slides_transcript.jpg" width="1457" height="812" alt="Power BI page: slide list with OCR text and transcript search" loading="lazy"><figcaption>Every slide with its OCR text, linked to the moment it appears on YouTube.</figcaption></figure>
+    <figure class="panel" role="tabpanel" id="p5" aria-labelledby="t5"><img src="reports/powerbi_quality.jpg" width="1457" height="812" alt="Power BI page: each pipeline stage with its measured score and how it was measured" loading="lazy"><figcaption>Each stage scored against a human reference, with how it was measured.</figcaption></figure>
+  </section>
+
+  <section class="section wrap" id="cleaning">
+    <div class="statement">
+      <h2>4,423 lines in, 2,647 out.</h2>
+      <p>OCR lines after dropping footers, low-confidence reads and fragments. Every rule writes its row counts to a log.</p>
+    </div>
+  </section>
+
+  <section class="section wrap" id="limits">
+    <h2>Where it falls short.</h2>
+    <dl class="limits">
+      <div><dt>One PDF has no text</dt><dd>Lecture 11’s slides are images, so its OCR could not be scored.</dd></div>
+      <div><dt>Body text recall is 74.7%</dt><dd>Slides that reveal bullets one at a time hide words from a single frame.</dd></div>
+      <div><dt>One labeller</dt><dd>The 327 frame labels come from a single visual review.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="footer wrap">
+  <p>Lectures from MIT OpenCourseWare 6.0002, Fall 2016, used under CC BY-NC-SA 4.0. Videos are not redistributed.</p>
+  <nav aria-label="Footer">
+    <a href="https://github.com/iamnikhil-adev/LectureWise">GitHub</a>
+    <a href="reports/LectureWise_dashboard.pdf">Dashboard PDF</a>
+    <a href="https://ocw.mit.edu/courses/6-0002-introduction-to-computational-thinking-and-data-science-fall-2016/">Course page</a>
+  </nav>
+</footer>
+
+<script src="site/minutes.js"></script>
+<script src="site/strip.js"></script>
+<script>
+  const root = document.documentElement, t = document.querySelector("[data-mode-toggle]");
+  const label = () => { const next = root.dataset.mode === "dark" ? "light" : "dark"; t.textContent = next[0].toUpperCase() + next.slice(1); t.setAttribute("aria-label", "Switch to " + next + " mode"); };
+  label();
+  t.addEventListener("click", () => { root.dataset.mode = root.dataset.mode === "dark" ? "light" : "dark"; localStorage.setItem("lw-mode", root.dataset.mode); label(); });
+
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const select = (tab) => {
+    tabs.forEach((x) => { const on = x === tab; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => select(tab));
+    tab.addEventListener("keydown", (e) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (step) { const n = tabs[(i + step + tabs.length) % tabs.length]; select(n); n.focus(); }
+    });
+  });
+  select(tabs[0]);
+</script>
+</body>
+</html>

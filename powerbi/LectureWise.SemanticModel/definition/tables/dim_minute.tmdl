@@ -1,21 +1,17 @@
 table dim_minute
-	lineageTag: edca8a44-fc54-4979-89ad-cbcd3145e898
 
 	column minute_index
 		dataType: int64
-		lineageTag: 84efcabc-c169-4e80-b814-cef98a1b2dfd
 		summarizeBy: none
 		sourceColumn: minute_index
 
 	column minute_label
 		dataType: int64
-		lineageTag: f01ff634-a478-4cc0-93fd-36dbb61f931d
 		summarizeBy: none
 		sourceColumn: minute_label
 
 	column block_5min
 		dataType: string
-		lineageTag: b1b57aed-6915-469a-8100-490d391190ee
 		summarizeBy: none
 		sourceColumn: block_5min
 
@@ -28,4 +24,3 @@ table dim_minute
 				    Typed = Table.TransformColumnTypes(Promoted, {{"minute_index", Int64.Type}, {"minute_label", Int64.Type}, {"block_5min", type text}}, "en-US")
 				in
 				    Typed
-

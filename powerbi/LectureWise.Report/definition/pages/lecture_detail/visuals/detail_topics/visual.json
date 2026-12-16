@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "detail_topics",
+  "position": {
+    "x": 24,
+    "y": 460,
+    "z": 0,
+    "width": 1232,
+    "height": 236,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "columnChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_minute"
+                    }
+                  },
+                  "Property": "minute_index"
+                }
+              },
+              "queryRef": "dim_minute.minute_index",
+              "nativeQueryRef": "minute_index"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_topic"
+                    }
+                  },
+                  "Property": "topic"
+                }
+              },
+              "queryRef": "dim_topic.topic",
+              "nativeQueryRef": "topic"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_minute"
+                    }
+                  },
+                  "Property": "Lecture Minutes"
+                }
+              },
+              "queryRef": "fact_minute.Lecture Minutes",
+              "nativeQueryRef": "Lecture Minutes"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'minute_tip'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Topic by minute'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

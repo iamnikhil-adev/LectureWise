@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "hdr_title",
+  "position": {
+    "x": 24,
+    "y": 14,
+    "z": 0,
+    "width": 600,
+    "height": 56,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Topic coverage",
+                    "textStyle": {
+                      "fontSize": "20pt",
+                      "fontFamily": "Georgia",
+                      "color": "#E9E8E2"
+                    }
+                  },
+                  {
+                    "value": "   keyword rules over speech and slide text",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#AEAFA6"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

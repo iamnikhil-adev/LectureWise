@@ -1,16 +1,17 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "topic_by_lecture",
   "position": {
-    "x": 20,
-    "y": 20,
+    "x": 24.0,
+    "y": 88,
     "z": 0,
-    "height": 330,
-    "width": 620,
+    "width": 608.0,
+    "height": 288,
     "tabOrder": 0
   },
   "visual": {
     "visualType": "barChart",
+    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -27,8 +28,7 @@
                 }
               },
               "queryRef": "dim_lecture.lecture_label",
-              "nativeQueryRef": "lecture_label",
-              "active": true
+              "nativeQueryRef": "lecture_label"
             }
           ]
         },
@@ -91,7 +91,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "slides_table",
   "position": {
-    "x": 340,
-    "y": 20,
+    "x": 336.0,
+    "y": 88.0,
     "z": 0,
-    "width": 920,
-    "height": 330,
+    "width": 920.0,
+    "height": 296.0,
     "tabOrder": 0
   },
   "visual": {
@@ -104,7 +104,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Slides (link opens the video at that second)'"
+                  "Value": "'Slides'"
                 }
               }
             }

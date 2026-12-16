@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "lecture_detail",
+  "displayName": "Lecture detail",
+  "displayOption": "FitToPage",
+  "width": 1280,
+  "height": 720,
+  "type": "Drillthrough",
+  "visibility": "HiddenInViewMode",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "dt_lecture",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_lecture"
+              }
+            },
+            "Property": "lecture_label"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "pb_lecture",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "pp_lecture",
+        "boundFilter": "dt_lecture",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_lecture"
+              }
+            },
+            "Property": "lecture_label"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "detail_pace",
+  "position": {
+    "x": 24,
+    "y": 208,
+    "z": 0,
+    "width": 1232,
+    "height": 236,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_minute"
+                    }
+                  },
+                  "Property": "minute_index"
+                }
+              },
+              "queryRef": "dim_minute.minute_index",
+              "nativeQueryRef": "minute_index"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_minute"
+                    }
+                  },
+                  "Property": "Speaking Rate (wpm)"
+                }
+              },
+              "queryRef": "fact_minute.Speaking Rate (wpm)",
+              "nativeQueryRef": "Speaking Rate (wpm)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'minute_tip'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Speaking rate by minute'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

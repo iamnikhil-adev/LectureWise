@@ -1,0 +1,326 @@
+{
+  "name": "LectureWiseField",
+  "dataColors": [
+    "#5AA2C6",
+    "#67ACAC",
+    "#5C8E67",
+    "#D3BB8A",
+    "#C18063",
+    "#AA9DC5",
+    "#F78D9B",
+    "#AABF9F",
+    "#6F7D84"
+  ],
+  "background": "#08120D",
+  "foreground": "#E9E8E2",
+  "tableAccent": "#F78D9B",
+  "good": "#5C8E67",
+  "neutral": "#D3BB8A",
+  "bad": "#F78D9B",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Georgia",
+      "fontSize": 30,
+      "color": "#E9E8E2"
+    },
+    "title": {
+      "fontFace": "Segoe UI",
+      "fontSize": 12,
+      "color": "#E9E8E2"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#E9E8E2"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#AEAFA6"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#101B15"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#2D3932"
+              }
+            },
+            "radius": 10
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#E9E8E2"
+              }
+            },
+            "fontFamily": "Georgia",
+            "fontSize": 13
+          }
+        ],
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#AEAFA6"
+              }
+            },
+            "titleColor": {
+              "solid": {
+                "color": "#AEAFA6"
+              }
+            },
+            "gridlineShow": false
+          }
+        ],
+        "valueAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#AEAFA6"
+              }
+            },
+            "titleColor": {
+              "solid": {
+                "color": "#AEAFA6"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#2D3932"
+              }
+            }
+          }
+        ],
+        "legend": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#AEAFA6"
+              }
+            }
+          }
+        ],
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#E9E8E2"
+              }
+            }
+          }
+        ],
+        "visualHeader": [
+          {
+            "foreground": {
+              "solid": {
+                "color": "#AEAFA6"
+              }
+            },
+            "background": {
+              "solid": {
+                "color": "#101B15"
+              }
+            },
+            "border": {
+              "solid": {
+                "color": "#101B15"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#08120D"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#08120D"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "textbox": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "pageNavigator": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "actionButton": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#E9E8E2"
+              }
+            },
+            "fontFamily": "Georgia"
+          }
+        ],
+        "categoryLabels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#AEAFA6"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "grid": [
+          {
+            "gridHorizontalColor": {
+              "solid": {
+                "color": "#2D3932"
+              }
+            },
+            "gridVerticalShow": false,
+            "rowPadding": 6
+          }
+        ],
+        "columnHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#AEAFA6"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#101B15"
+              }
+            }
+          }
+        ],
+        "values": [
+          {
+            "fontColorPrimary": {
+              "solid": {
+                "color": "#E9E8E2"
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": "#101B15"
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": "#E9E8E2"
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": "#101B15"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "items": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#E9E8E2"
+              }
+            },
+            "background": {
+              "solid": {
+                "color": "#101B15"
+              }
+            }
+          }
+        ],
+        "header": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#AEAFA6"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

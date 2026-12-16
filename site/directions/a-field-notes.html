@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LectureWise, direction A: Field Notes</title>
+<meta name="description" content="Direction study A for the LectureWise project page: forest, cement and one flamingo signal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · v2.0.0 · theme: custom · idea: "a lecture you can see, one minute per mark" · vibe: "field journal under a forest canopy" · paper dark forest h160 · accent flamingo h12 · faces Gloock / Hanken Grotesk / JetBrains Mono (figures) · posture Full palette (field forest, data ocean, signal flamingo) · axes dark/high-contrast-serif/chromatic-pink · hero: left-weighted head, strip as horizon */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, serif-on-dark is familiar; the flamingo and the real strip carry the argument */
+:root {
+  --color-paper: oklch(17% 0.018 160);
+  --color-paper-2: oklch(21% 0.02 160);
+  --color-rule: oklch(32% 0.02 160);
+  --color-ink: oklch(93% 0.008 100);
+  --color-muted: oklch(74% 0.012 110);
+  --color-ocean: oklch(68% 0.09 232);
+  --color-moss: oklch(62% 0.08 150);
+  --color-accent: oklch(76% 0.13 12);
+  --color-accent-ink: oklch(20% 0.03 12);
+  --color-focus: oklch(78% 0.15 12);
+  --font-display: "Gloock", ui-serif, Georgia, serif;
+  --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-figure: "JetBrains Mono", ui-monospace, monospace;
+  --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-short: 220ms;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font: 400 1.0625rem/1.6 var(--font-body); font-synthesis: none; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1360px; margin-inline: auto; padding-inline: clamp(var(--space-md), 5vw, var(--space-3xl)); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+.nav { display: flex; justify-content: space-between; align-items: center; padding-block: var(--space-lg); }
+.wordmark { font-family: var(--font-display); font-size: 1.375rem; text-decoration: none; }
+.nav a:not(.wordmark) { color: var(--color-muted); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.nav a:not(.wordmark):hover { color: var(--color-ink); }
+
+.hero { min-height: calc(100svh - 88px); display: grid; grid-template-rows: 1fr auto; gap: var(--space-xl); padding-bottom: var(--space-xl); }
+.hero__text { align-self: center; }
+.hero__text h1 { max-width: 11ch; }
+h1, h2 { font-family: var(--font-display); font-weight: 400; overflow-wrap: break-word; min-width: 0; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(3.25rem, 8vw, 7.25rem); line-height: 0.98; letter-spacing: -0.02em; }
+.lede { max-width: 38ch; color: var(--color-muted); font-size: 1.1875rem; margin: var(--space-lg) 0 var(--space-xl); }
+.actions { display: flex; gap: var(--space-md); flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding-inline: var(--space-lg); border-radius: 999px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { transform: translateY(-1px); }
+.btn--primary:active { transform: translateY(0); }
+.btn--quiet { border: 1px solid var(--color-rule); color: var(--color-ink); }
+.btn--quiet:hover { background: var(--color-paper-2); }
+
+.strip { position: relative; margin: 0; }
+.strip svg { display: block; width: 100%; height: clamp(120px, 18vw, 220px); }
+.m-s { fill: var(--color-ocean); } .m-p { fill: var(--color-moss); opacity: 0.55; } .m-c { fill: var(--color-accent); } .m-o { fill: var(--color-muted); }
+.strip__head { display: flex; justify-content: space-between; gap: var(--space-lg); flex-wrap: wrap; border-top: 1px solid var(--color-rule); padding-top: var(--space-sm); color: var(--color-muted); font-size: 0.9375rem; }
+.legend { display: flex; gap: var(--space-lg); flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.legend i { display: inline-block; width: 10px; height: 10px; margin-right: var(--space-xs); border-radius: 2px; }
+.k-s { background: var(--color-ocean); } .k-p { background: var(--color-moss); } .k-c { background: var(--color-accent); }
+.strip__tip { min-height: 1.6em; color: var(--color-ink); }
+.strip::after { content: ""; position: absolute; top: 0; bottom: 2.6rem; left: var(--tip-x, 0); width: 1px; background: var(--color-ink); opacity: 0; transition: opacity var(--dur-short) var(--ease-out); pointer-events: none; }
+.strip.is-reading::after { opacity: 1; }
+
+.figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: var(--space-4xl) var(--space-3xl); margin: 0; }
+.figures div { display: flex; flex-direction: column-reverse; justify-content: flex-end; border-left: 1px solid var(--color-rule); padding-inline: var(--space-xl); }
+.figures div:first-child { border-left: 0; padding-left: 0; }
+.figures dt { color: var(--color-muted); font-size: 0.9375rem; max-width: 24ch; }
+.figures dd { margin: 0 0 var(--space-sm); font-family: var(--font-figure); font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+@media (max-width: 48rem) { .figures { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } .figures div { border-left: 0; padding: 0; } }
+
+/* the one scroll pattern: the lecture plays left to right as the strip crosses the viewport */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
+    .strip svg { animation: play linear both; animation-timeline: view(); animation-range: entry 10% cover 55%; }
+    @keyframes play { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .btn, .strip::after { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="wordmark" href="#top" aria-label="LectureWise home">LectureWise</a>
+    <a href="https://github.com/iamnikhil-adev/LectureWise">Source on GitHub</a>
+  </nav>
+  <main id="top">
+    <section class="hero">
+      <div class="hero__text">
+        <h1>Five lectures, read by machine.</h1>
+        <p class="lede">MIT 6.0002 turned into searchable data and a Power BI dashboard.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="../../reports/LectureWise_dashboard.pdf">Open the dashboard</a>
+          <a class="btn btn--quiet" href="https://github.com/iamnikhil-adev/LectureWise">Read the code</a>
+        </div>
+      </div>
+      <figure class="strip" data-strip>
+        <figcaption class="strip__head">
+          <ul class="legend">
+            <li><i class="k-s"></i>Slide</li>
+            <li><i class="k-p"></i>Speaker</li>
+            <li><i class="k-c"></i>Code</li>
+          </ul>
+          <span class="strip__tip" data-strip-tip aria-live="polite">248 minutes. Height is speaking pace.</span>
+        </figcaption>
+        <noscript><p>The lecture strip needs JavaScript.</p></noscript>
+      </figure>
+    </section>
+    <dl class="figures">
+      <div><dt>word error rate against MIT's own captions</dt><dd>3.54%</dd></div>
+      <div><dt>frame classifier accuracy, leave one lecture out</dt><dd>99.7%</dd></div>
+      <div><dt>faster than real time on a laptop GPU</dt><dd>18.5×</dd></div>
+    </dl>
+  </main>
+</div>
+<script src="../minutes.js"></script>
+<script src="../strip.js"></script>
+</body>
+</html>

@@ -24,12 +24,21 @@ layout edits you want to keep in the script, not in Desktop.
 
 ## Pages
 
-- **Overview**: KPI cards, the measured pipeline quality table, minutes by topic, lecture slicer.
-- **Topic coverage**: minutes per topic per lecture, share of time by topic, minute-by-minute topic timeline.
+A page navigator across the top of every page links the five main pages. The theme (`LectureWiseField`,
+dark forest paper, one flamingo accent for "Statistical sins") matches the project site.
+
+- **Overview**: KPI cards, minutes by topic, speaking rate by lecture.
+- **Topic coverage**: minutes per topic per lecture, share of time by topic, minute-by-minute topic timeline,
+  lecture slicer.
 - **Pace**: speaking rate by minute, at start/middle/end, by topic against the lecture's own average,
   and share of screen time showing slides.
 - **Slides and transcript**: filter by topic or lecture; every slide and spoken line links to that second
   of the YouTube video.
+- **Pipeline quality**: every measured metric with its scope and how it was measured.
 
+Two hidden pop-up pages:
+
+- **Minute tooltip**: shown when hovering the minute timeline or pace charts (topic, wpm, slide share).
+- **Lecture detail**: right-click any lecture, Drill through > Lecture detail. The back arrow returns.
 Exports: `reports/LectureWise_dashboard.pdf` and `reports/powerbi_*.jpg`. "Publish to web" needs a paid
 or work account.

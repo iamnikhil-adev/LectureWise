@@ -1,16 +1,17 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "pace_line",
   "position": {
-    "x": 20,
-    "y": 20,
+    "x": 24.0,
+    "y": 88.0,
     "z": 0,
-    "height": 330,
-    "width": 820,
+    "width": 608.0,
+    "height": 296.0,
     "tabOrder": 0
   },
   "visual": {
     "visualType": "lineChart",
+    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -27,8 +28,7 @@
                 }
               },
               "queryRef": "dim_minute.minute_index",
-              "nativeQueryRef": "minute_index",
-              "active": true
+              "nativeQueryRef": "minute_index"
             }
           ]
         },
@@ -71,6 +71,26 @@
       }
     },
     "visualContainerObjects": {
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'minute_tip'"
+                }
+              }
+            }
+          }
+        }
+      ],
       "title": [
         {
           "properties": {
@@ -84,14 +104,13 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Speaking rate by minute (words per minute)'"
+                  "Value": "'Speaking rate by minute (hover for detail)'"
                 }
               }
             }
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

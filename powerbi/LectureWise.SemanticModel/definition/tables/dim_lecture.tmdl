@@ -1,52 +1,43 @@
 table dim_lecture
-	lineageTag: 938f707a-b1fc-469d-804a-7d83f288b460
 
 	column lecture_no
 		dataType: int64
-		lineageTag: 5e23e045-5475-4678-85b4-14760e9b0f57
 		summarizeBy: none
 		sourceColumn: lecture_no
 
 	column title
 		dataType: string
-		lineageTag: d1f3a0a8-8be3-4f1a-99bd-6e170fd85976
 		summarizeBy: none
 		sourceColumn: title
 
 	column duration_min
 		dataType: double
-		lineageTag: 559a8387-9d1b-442c-bed0-b0f0320752d8
 		summarizeBy: none
 		sourceColumn: duration_min
 
 	column youtube_url
 		dataType: string
-		lineageTag: 55cb3572-5e57-4742-91a3-cdb19e2a0696
 		dataCategory: WebUrl
 		summarizeBy: none
 		sourceColumn: youtube_url
 
 	column slides
 		dataType: int64
-		lineageTag: a26a2408-0a63-4483-bf5e-93aea11a7474
 		summarizeBy: none
 		sourceColumn: slides
 
 	column segments
 		dataType: int64
-		lineageTag: a5573f70-c1aa-42f4-9781-eb00fe8afcfc
 		summarizeBy: none
 		sourceColumn: segments
 
 	column words_spoken
 		dataType: int64
-		lineageTag: fd4830fa-03f2-4c63-b168-f9a44d68a632
 		summarizeBy: none
 		sourceColumn: words_spoken
 
 	column lecture_label
 		dataType: string
-		lineageTag: af1d3c34-4176-48a0-9347-48898cc2e124
 		summarizeBy: none
 		sourceColumn: lecture_label
 
@@ -59,4 +50,3 @@ table dim_lecture
 				    Typed = Table.TransformColumnTypes(Promoted, {{"lecture_no", Int64.Type}, {"title", type text}, {"duration_min", type number}, {"youtube_url", type text}, {"slides", Int64.Type}, {"segments", Int64.Type}, {"words_spoken", Int64.Type}, {"lecture_label", type text}}, "en-US")
 				in
 				    Typed
-

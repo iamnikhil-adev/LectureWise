@@ -25,4 +25,3 @@ relationship rel_segments_lecture_no_dim_lecture
 relationship rel_segments_topic_key_dim_topic
 	fromColumn: segments.topic_key
 	toColumn: dim_topic.topic_key
-

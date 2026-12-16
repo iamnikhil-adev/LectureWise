@@ -4,6 +4,8 @@ Turns lecture recordings into a clean, analysable dataset and a Power BI dashboa
 
 Data: five lectures (11–15) of MIT OpenCourseWare **6.0002 Introduction to Computational Thinking and Data Science**, Fall 2016. That's 4.1 hours of video.
 
+Project page: https://iamnikhil-adev.github.io/LectureWise/ (source in `index.html` and `site/`; design studies in `site/directions/`).
+
 ![Power BI dashboard: topic coverage](reports/powerbi_topic_coverage.jpg)
 
 The full 4-page dashboard is in [reports/LectureWise_dashboard.pdf](reports/LectureWise_dashboard.pdf). Its source is in `powerbi/`.
@@ -63,7 +65,7 @@ Open `powerbi/LectureWise.pbip` in Power BI Desktop (free, Microsoft Store) and 
 | Pace | Words per minute over time, by lecture part, by topic, and slide screen share |
 | Slides and transcript | Every slide and spoken line, filterable by topic and lecture, linked to that second of the YouTube video |
 
-Screenshots: [overview](reports/powerbi_overview.jpg), [topic coverage](reports/powerbi_topic_coverage.jpg), [pace](reports/powerbi_pace.jpg), [slides and transcript](reports/powerbi_slides_transcript.jpg).
+Screenshots: [overview](reports/powerbi_overview.jpg), [topic coverage](reports/powerbi_topic_coverage.jpg), [pace](reports/powerbi_pace.jpg), [slides and transcript](reports/powerbi_slides_transcript.jpg), [pipeline quality](reports/powerbi_quality.jpg).
 
 "Publish to web" needs a paid account, so the dashboard is shared as the PDF export. `reports/dashboard_preview.png` is a matplotlib version of the main visuals, made by `src/preview.py`.
 

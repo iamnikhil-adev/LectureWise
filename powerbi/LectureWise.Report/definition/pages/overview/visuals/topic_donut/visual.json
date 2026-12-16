@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "topic_donut",
+  "position": {
+    "x": 24.0,
+    "y": 208,
+    "z": 0,
+    "width": 608.0,
+    "height": 488,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_topic"
+                    }
+                  },
+                  "Property": "topic"
+                }
+              },
+              "queryRef": "dim_topic.topic",
+              "nativeQueryRef": "topic"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_minute"
+                    }
+                  },
+                  "Property": "Lecture Minutes"
+                }
+              },
+              "queryRef": "fact_minute.Lecture Minutes",
+              "nativeQueryRef": "Lecture Minutes"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Minutes by topic'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

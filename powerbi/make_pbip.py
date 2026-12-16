@@ -138,6 +138,13 @@ def col(table: str, column: str) -> dict:
             "queryRef": f"{table}.{column}", "nativeQueryRef": column}
 
 
+def first(table: str, column: str) -> dict:
+    """A text column a card can show: Min (function 3) of it, which is the value when one row is in context."""
+    c = col(table, column)
+    return {"field": {"Aggregation": {"Expression": c["field"], "Function": 3}},
+            "queryRef": f"Min({table}.{column})", "nativeQueryRef": f"First {column}"}
+
+
 def meas(name: str) -> dict:
     return {"field": {"Measure": {"Expression": {"SourceRef": {"Entity": "fact_minute"}}, "Property": name}},
             "queryRef": f"fact_minute.{name}", "nativeQueryRef": name}
@@ -151,81 +158,207 @@ def visual(vid: str, vtype: str, x, y, w, h, roles: dict | None = None, title: s
     v = {"visualType": vtype, "drillFilterOtherVisuals": True}
     if roles:
         v["query"] = {"queryState": {r: {"projections": p} for r, p in roles.items()}}
+    objects = dict(objects or {})
+    container = {"visualTooltip": objects.pop("visualTooltip")} if "visualTooltip" in objects else {}
     if objects:
         v["objects"] = objects
     if title:
-        v["visualContainerObjects"] = {"title": [{"properties": {"show": lit("true"), "text": lit(f"'{title}'")}}]}
+        container["title"] = [{"properties": {"show": lit("true"), "text": lit(f"'{title}'")}}]
+    if container:
+        v["visualContainerObjects"] = container
     return {"$schema": f"{SCHEMA}/item/report/definition/visualContainer/2.4.0/schema.json",
             "name": vid, "position": {"x": x, "y": y, "z": 0, "width": w, "height": h, "tabOrder": 0}, "visual": v}
 
 
-def textbox(vid: str, text: str, x, y, w, h, size="20pt") -> dict:
-    v = visual(vid, "textbox", x, y, w, h, objects={"general": [{"properties": {"paragraphs": [
-        {"textRuns": [{"value": text, "textStyle": {"fontSize": size, "fontWeight": "600"}}]}]}}]})
-    return v
+def textbox(vid: str, text: str, x, y, w, h, size="20pt", sub: str | None = None) -> dict:
+    runs = [{"value": text, "textStyle": {"fontSize": size, "fontFamily": "Georgia", "color": INK}}]
+    if sub:
+        runs.append({"value": "   " + sub, "textStyle": {"fontSize": "11pt", "color": MUTED}})
+    return visual(vid, "textbox", x, y, w, h, objects={"general": [{"properties": {"paragraphs": [{"textRuns": runs}]}}]})
 
+
+# Palette, from the project site (site/site.css, converted from OKLCH)
+PAPER, PAPER2, RULE, INK, MUTED = "#08120D", "#101B15", "#2D3932", "#E9E8E2", "#AEAFA6"
+FLAMINGO = "#F78D9B"
+# topic order: fundamentals, distance, clustering, kNN, logistic, evaluation, statistical sins (the odd one), wrap-up, unassigned
+DATA_COLORS = ["#5AA2C6", "#67ACAC", "#5C8E67", "#D3BB8A", "#C18063", "#AA9DC5", FLAMINGO, "#AABF9F", "#6F7D84"]
+
+
+def solid(c: str) -> dict:
+    return {"solid": {"color": c}}
+
+
+THEME = {
+    "name": "LectureWiseField",
+    "dataColors": DATA_COLORS,
+    "background": PAPER, "foreground": INK, "tableAccent": FLAMINGO,
+    "good": "#5C8E67", "neutral": "#D3BB8A", "bad": FLAMINGO,
+    "textClasses": {
+        "callout": {"fontFace": "Georgia", "fontSize": 30, "color": INK},
+        "title": {"fontFace": "Segoe UI", "fontSize": 12, "color": INK},
+        "header": {"fontFace": "Segoe UI Semibold", "fontSize": 12, "color": INK},
+        "label": {"fontFace": "Segoe UI", "fontSize": 10, "color": MUTED},
+    },
+    "visualStyles": {
+        "*": {"*": {
+            "background": [{"show": True, "color": solid(PAPER2), "transparency": 0}],
+            "border": [{"show": True, "color": solid(RULE), "radius": 10}],
+            "dropShadow": [{"show": False}],
+            "title": [{"fontColor": solid(INK), "fontFamily": "Georgia", "fontSize": 13}],
+            "categoryAxis": [{"labelColor": solid(MUTED), "titleColor": solid(MUTED), "gridlineShow": False}],
+            "valueAxis": [{"labelColor": solid(MUTED), "titleColor": solid(MUTED), "gridlineColor": solid(RULE)}],
+            "legend": [{"labelColor": solid(MUTED)}],
+            "labels": [{"color": solid(INK)}],
+            "visualHeader": [{"foreground": solid(MUTED), "background": solid(PAPER2), "border": solid(PAPER2)}],
+        }},
+        "page": {"*": {"background": [{"color": solid(PAPER), "transparency": 0}],
+                       "outspace": [{"color": solid(PAPER), "transparency": 0}]}},
+        "textbox": {"*": {"background": [{"show": False}], "border": [{"show": False}]}},
+        "pageNavigator": {"*": {"background": [{"show": False}], "border": [{"show": False}]}},
+        "actionButton": {"*": {"background": [{"show": False}], "border": [{"show": False}]}},
+        "card": {"*": {"labels": [{"color": solid(INK), "fontFamily": "Georgia"}],
+                       "categoryLabels": [{"color": solid(MUTED)}]}},
+        "tableEx": {"*": {"grid": [{"gridHorizontalColor": solid(RULE), "gridVerticalShow": False, "rowPadding": 6}],
+                          "columnHeaders": [{"fontColor": solid(MUTED), "backColor": solid(PAPER2)}],
+                          "values": [{"fontColorPrimary": solid(INK), "backColorPrimary": solid(PAPER2),
+                                      "fontColorSecondary": solid(INK), "backColorSecondary": solid(PAPER2)}]}},
+        "slicer": {"*": {"items": [{"fontColor": solid(INK), "background": solid(PAPER2)}],
+                         "header": [{"fontColor": solid(MUTED)}]}},
+    },
+}
+
+# Grid: 1280 x 720 canvas, 24 px margins, 16 px gutters, 72 px header band, content from y 88 to y 696.
+M, G, CW, TOP, BOTTOM = 24, 16, 1232, 88, 696
+
+
+def cell(n: int, i: int, span: int = 1) -> tuple[float, float]:
+    """x and width of column i (spanning `span`) in an n-column grid."""
+    w = (CW - (n - 1) * G) / n
+    return round(M + i * (w + G), 1), round(span * w + (span - 1) * G, 1)
+
+
+def rows(n: int) -> list[tuple[float, float]]:
+    """y and height of n equal rows filling the content area."""
+    h = (BOTTOM - TOP - (n - 1) * G) / n
+    return [(round(TOP + i * (h + G), 1), round(h, 1)) for i in range(n)]
+
+
+def at(vid, vtype, n, i, y, h, span=1, roles=None, title=None, objects=None) -> dict:
+    """A visual placed on the column grid."""
+    x, w = cell(n, i, span)
+    return visual(vid, vtype, x, y, w, h, roles, title, objects)
+
+
+def header(page_title: str, sub: str) -> list[dict]:
+    return [textbox("hdr_title", page_title, M, 14, 600, 56, sub=sub),
+            visual("hdr_nav", "pageNavigator", 624, 22, 632, 44, objects=NAV)]
+
+
+TIP = {"visualTooltip": [{"properties": {"show": lit("true"), "section": lit("'minute_tip'")}}]}
+
+
+def state(sel: str, fill: str, text: str) -> list[dict]:
+    """Navigator button colours for one state (default, hover, selected)."""
+    color = lambda c: {"solid": {"color": lit(f"'{c}'")}}
+    return [{"properties": {"fillColor": color(fill), "transparency": lit("0D")}, "selector": {"id": sel}},
+            {"properties": {"fontColor": color(text)}, "selector": {"id": sel}}]
+
+
+_NAV_STATES = [state("default", PAPER2, MUTED), state("hover", "#16231C", INK), state("selected", INK, PAPER)]
+NAV = {"pages": [{"properties": {"showHiddenPages": lit("false")}}],
+       "fill": [s[0] for s in _NAV_STATES], "text": [s[1] for s in _NAV_STATES]}
 
 LEC = col("dim_lecture", "lecture_label")
 TOPIC = col("dim_topic", "topic")
 MIN = col("dim_minute", "minute_index")
+NAMECARD = {"categoryLabels": [{"properties": {"show": lit("false")}}],
+            "labels": [{"properties": {"fontSize": lit("16D")}}]}
+CARDS = ["Lecture Minutes", "Words Spoken", "Speaking Rate (wpm)", "Slides per 10 Min", "Code Demo Minutes"]
 
-PAGES = {
-    "overview": ("Overview", [
-        textbox("title", "LectureWise: MIT 6.0002 lectures 11-15 (4.1 h)", 20, 10, 900, 50),
-        visual("lecture_slicer", "slicer", 960, 10, 300, 170, {"Values": [LEC]}, "Lecture"),
-        visual("card_minutes", "card", 20, 70, 180, 110, {"Values": [meas("Lecture Minutes")]}),
-        visual("card_words", "card", 205, 70, 180, 110, {"Values": [meas("Words Spoken")]}),
-        visual("card_wpm", "card", 390, 70, 180, 110, {"Values": [meas("Speaking Rate (wpm)")]}),
-        visual("card_slides", "card", 575, 70, 180, 110, {"Values": [meas("Slides per 10 Min")]}),
-        visual("card_code", "card", 760, 70, 180, 110, {"Values": [meas("Code Demo Minutes")]}),
-        visual("metrics_table", "tableEx", 20, 200, 700, 500,
-               {"Values": [col("metrics", "metric"), col("metrics", "value"), col("metrics", "unit"), col("metrics", "scope")]},
-               "Pipeline quality (measured against human references)"),
-        visual("screen_share", "donutChart", 740, 200, 520, 500,
-               {"Category": [TOPIC], "Y": [meas("Lecture Minutes")]}, "Minutes by topic"),
-    ]),
-    "topics": ("Topic coverage", [
-        visual("topic_by_lecture", "barChart", 20, 20, 620, 330,
-               {"Category": [LEC], "Series": [TOPIC], "Y": [meas("Lecture Minutes")]}, "Minutes per topic in each lecture"),
-        visual("topic_share", "clusteredBarChart", 660, 20, 600, 330,
-               {"Category": [TOPIC], "Y": [meas("Topic Share %")]}, "Share of lecture time by topic"),
-        visual("timeline", "columnChart", 20, 370, 1240, 330,
-               {"Category": [MIN], "Series": [TOPIC], "Y": [meas("Lecture Minutes")]},
-               "Topic timeline: minutes of lecture (filter with the lecture slicer)"),
-        visual("lecture_slicer2", "slicer", 1100, 375, 150, 120, {"Values": [col("dim_lecture", "lecture_no")]}),
-    ]),
-    "pace": ("Pace", [
-        visual("pace_line", "lineChart", 20, 20, 820, 330,
-               {"Category": [MIN], "Series": [LEC], "Y": [meas("Speaking Rate (wpm)")]}, "Speaking rate by minute (words per minute)"),
-        visual("pace_part", "clusteredColumnChart", 860, 20, 400, 330,
-               {"Category": [col("fact_minute", "lecture_part")], "Y": [meas("Speaking Rate (wpm)")]}, "Pace at start, middle, end"),
-        visual("pace_topic", "clusteredBarChart", 20, 370, 600, 330,
-               {"Category": [TOPIC], "Y": [meas("Pace vs Lecture Avg (wpm)")]}, "Pace vs the lecture's own average, by topic"),
-        visual("slide_share", "lineChart", 640, 370, 620, 330,
-               {"Category": [MIN], "Y": [meas("Slide Screen Share %")]}, "Share of screen time showing slides, by minute"),
-    ]),
-    "slides": ("Slides and transcript", [
-        visual("topic_slicer", "slicer", 20, 20, 300, 300, {"Values": [TOPIC]}, "Topic"),
-        visual("lecture_slicer3", "slicer", 20, 340, 300, 200, {"Values": [LEC]}, "Lecture"),
-        visual("slides_table", "tableEx", 340, 20, 920, 330,
-               {"Values": [col("slides", "start_label"), col("slides", "title"), col("slides", "words"),
-                           col("slides", "on_screen_sec"), col("slides", "video_link")]}, "Slides (link opens the video at that second)"),
-        visual("segments_table", "tableEx", 340, 370, 920, 330,
-               {"Values": [col("segments", "start_label"), col("segments", "text"), col("segments", "video_link")]},
-               "What was said"),
-    ]),
+
+def card_row(prefix: str) -> list[dict]:
+    return [at(f"{prefix}_{i}", "card", 5, i, TOP, 104, roles={"Values": [meas(m)]}) for i, m in enumerate(CARDS)]
+
+
+(Y1, H1), (Y2, H2) = rows(2)
+PAGES = {  # page id: (display name, visuals, extra page.json properties)
+    "overview": ("Overview", header("Overview", "MIT 6.0002, lectures 11 to 15, 4.1 hours") + card_row("card") + [
+        at("topic_donut", "donutChart", 2, 0, 208, 488, roles={"Category": [TOPIC], "Y": [meas("Lecture Minutes")]},
+           title="Minutes by topic"),
+        at("pace_by_lecture", "clusteredColumnChart", 2, 1, 208, 488,
+           roles={"Category": [LEC], "Y": [meas("Speaking Rate (wpm)")]},
+           title="Speaking rate by lecture (right-click a bar for lecture detail)"),
+    ], {}),
+    "topics": ("Topic coverage", header("Topic coverage", "keyword rules over speech and slide text") + [
+        at("topic_by_lecture", "barChart", 2, 0, TOP, 288,
+           roles={"Category": [LEC], "Series": [TOPIC], "Y": [meas("Lecture Minutes")]}, title="Minutes per topic in each lecture"),
+        at("topic_share", "clusteredBarChart", 2, 1, TOP, 288,
+           roles={"Category": [TOPIC], "Y": [meas("Topic Share %")]}, title="Share of lecture time by topic"),
+        at("timeline", "columnChart", 4, 0, 392, 304, span=3,
+           roles={"Category": [MIN], "Series": [TOPIC], "Y": [meas("Lecture Minutes")]},
+           title="Topic timeline, one column per lecture minute (hover for detail)", objects=TIP),
+        at("lecture_slicer", "slicer", 4, 3, 392, 304, roles={"Values": [LEC]}, title="Lecture"),
+    ], {}),
+    "pace": ("Pace", header("Pace", "words per minute, from speech time only") + [
+        at("pace_line", "lineChart", 2, 0, Y1, H1, roles={"Category": [MIN], "Series": [LEC], "Y": [meas("Speaking Rate (wpm)")]},
+           title="Speaking rate by minute (hover for detail)", objects=TIP),
+        at("pace_part", "clusteredColumnChart", 2, 1, Y1, H1,
+           roles={"Category": [col("fact_minute", "lecture_part")], "Y": [meas("Speaking Rate (wpm)")]},
+           title="Pace at start, middle, end"),
+        at("pace_topic", "clusteredBarChart", 2, 0, Y2, H2,
+           roles={"Category": [TOPIC], "Y": [meas("Pace vs Lecture Avg (wpm)")]}, title="Pace against the lecture's own average, by topic"),
+        at("slide_share", "lineChart", 2, 1, Y2, H2,
+           roles={"Category": [MIN], "Y": [meas("Slide Screen Share %")]}, title="Share of screen time showing slides, by minute"),
+    ], {}),
+    "slides": ("Slides and transcript", header("Slides and transcript", "links open the video at that second") + [
+        at("topic_slicer", "slicer", 4, 0, Y1, H1, roles={"Values": [TOPIC]}, title="Topic"),
+        at("lecture_slicer3", "slicer", 4, 0, Y2, H2, roles={"Values": [LEC]}, title="Lecture"),
+        at("slides_table", "tableEx", 4, 1, Y1, H1, span=3,
+           roles={"Values": [col("slides", "start_label"), col("slides", "title"), col("slides", "words"),
+                             col("slides", "on_screen_sec"), col("slides", "video_link")]}, title="Slides"),
+        at("segments_table", "tableEx", 4, 1, Y2, H2, span=3,
+           roles={"Values": [col("segments", "start_label"), col("segments", "text"), col("segments", "video_link")]},
+           title="What was said"),
+    ], {}),
+    "quality": ("Pipeline quality", header("Pipeline quality", "each stage scored against a human reference") + [
+        visual("metrics_table", "tableEx", M, TOP, CW, BOTTOM - TOP,
+               {"Values": [col("metrics", "metric"), col("metrics", "value"), col("metrics", "unit"),
+                           col("metrics", "scope"), col("metrics", "how_measured")]}),
+    ], {}),
+    # pop-up pages: a tooltip over the minute charts, and a drill-through from any lecture
+    "minute_tip": ("Minute tooltip", [
+        visual("tip_topic", "card", 8, 8, 384, 80, {"Values": [first("dim_topic", "topic")]}, objects=NAMECARD),
+        visual("tip_wpm", "card", 8, 96, 188, 96, {"Values": [meas("Speaking Rate (wpm)")]}),
+        visual("tip_slide", "card", 204, 96, 188, 96, {"Values": [meas("Slide Screen Share %")]}),
+    ], {"type": "Tooltip", "visibility": "HiddenInViewMode", "width": 400, "height": 200, "displayOption": "ActualSize",
+        "pageBinding": {"name": "pb_minute_tip", "type": "Tooltip"}}),
+    "lecture_detail": ("Lecture detail", [
+        visual("back", "actionButton", M, 22, 44, 44, objects={
+            "icon": [{"properties": {"shapeType": lit("'back'"), "lineColor": {"solid": {"color": lit(f"'{INK}'")}}},
+                      "selector": {"id": "default"}}],
+            "visualLink": [{"properties": {"show": lit("true"), "type": lit("'Back'")}}]}),
+        textbox("hdr_title", "Lecture detail", 80, 14, 600, 56, sub="reached by drill-through from any lecture"),
+        visual("dt_which", "card", 824, 14, 432, 64, {"Values": [first("dim_lecture", "lecture_label")]}, objects=NAMECARD),
+    ] + card_row("dcard") + [
+        visual("detail_pace", "lineChart", M, 208, CW, 236,
+               {"Category": [MIN], "Y": [meas("Speaking Rate (wpm)")]}, "Speaking rate by minute", TIP),
+        visual("detail_topics", "columnChart", M, 460, CW, 236,
+               {"Category": [MIN], "Series": [TOPIC], "Y": [meas("Lecture Minutes")]}, "Topic by minute", TIP),
+    ], {"type": "Drillthrough", "visibility": "HiddenInViewMode",
+        "filterConfig": {"filters": [{"name": "dt_lecture", "field": LEC["field"], "type": "Categorical",
+                                      "howCreated": "Drillthrough"}]},
+        "pageBinding": {"name": "pb_lecture", "type": "Drillthrough",
+                        "parameters": [{"name": "pp_lecture", "boundFilter": "dt_lecture", "fieldExpr": LEC["field"]}]}}),
 }
 
 
 def build_report() -> None:
-    theme = "LectureWiseBase"
+    theme = THEME["name"]
     write(RP / "definition.pbir", {"$schema": f"{SCHEMA}/item/report/definitionProperties/2.0.0/schema.json",
                                    "version": "4.0", "datasetReference": {"byPath": {"path": "../LectureWise.SemanticModel"}}})
     write(RP / "definition" / "version.json",
           {"$schema": f"{SCHEMA}/item/report/definition/versionMetadata/1.0.0/schema.json", "version": "2.0.0"})
-    write(RP / "StaticResources" / "SharedResources" / "BaseThemes" / f"{theme}.json",
-          {"name": theme, "dataColors": ["#4e79a7", "#f28e2b", "#e15759", "#76b7b2", "#59a14f",
-                                         "#edc948", "#b07aa1", "#9c755f", "#bab0ac"]})
+    write(RP / "StaticResources" / "SharedResources" / "BaseThemes" / f"{theme}.json", THEME)
     write(RP / "definition" / "report.json", {
         "$schema": f"{SCHEMA}/item/report/definition/report/3.0.0/schema.json",
         "themeCollection": {"baseTheme": {"name": theme, "type": "SharedResources",
@@ -237,22 +370,29 @@ def build_report() -> None:
     write(RP / "definition" / "pages" / "pages.json",
           {"$schema": f"{SCHEMA}/item/report/definition/pagesMetadata/1.0.0/schema.json",
            "pageOrder": list(PAGES), "activePageName": "overview"})
-    for pid, (display, visuals) in PAGES.items():
-        write(RP / "definition" / "pages" / pid / "page.json",
-              {"$schema": f"{SCHEMA}/item/report/definition/page/2.0.0/schema.json", "name": pid,
-               "displayName": display, "displayOption": "FitToPage", "width": 1280, "height": 720})
+    for pid, (display, visuals, extra) in PAGES.items():
+        page = {"$schema": f"{SCHEMA}/item/report/definition/page/2.0.0/schema.json", "name": pid,
+                "displayName": display, "displayOption": "FitToPage", "width": 1280, "height": 720}
+        write(RP / "definition" / "pages" / pid / "page.json", {**page, **extra})
+        names = [v["name"] for v in visuals]
+        assert len(names) == len(set(names)), f"duplicate visual name on {pid}"
+        w, h = extra.get("width", 1280), extra.get("height", 720)
         for v in visuals:
+            p = v["position"]  # every visual stays inside its canvas
+            assert p["x"] >= 0 and p["y"] >= 0 and p["x"] + p["width"] <= w + 0.5 and p["y"] + p["height"] <= h + 0.5, \
+                f"{pid}/{v['name']} off canvas"
             write(RP / "definition" / "pages" / pid / "visuals" / v["name"] / "visual.json", v)
 
 
 def check_fields(measure_names: dict) -> None:
     """Every field a visual uses must exist in the model."""
     cols = {t: set(pd.read_csv(ROOT / p, nrows=0).columns) for t, p in TABLES.items()}
-    for _, visuals in PAGES.values():
+    for _, visuals, _ in PAGES.values():
         for v in visuals:
             for role in v["visual"].get("query", {}).get("queryState", {}).values():
                 for p in role["projections"]:
                     f = p["field"]
+                    f = f["Aggregation"]["Expression"] if "Aggregation" in f else f
                     if "Column" in f:
                         t, c = f["Column"]["Expression"]["SourceRef"]["Entity"], f["Column"]["Property"]
                         assert c in cols[t], f"{v['name']}: {t}.{c} not in model"
@@ -270,7 +410,7 @@ def main() -> None:
     write(OUT / "LectureWise.pbip", {"$schema": f"{SCHEMA}/pbip/pbipProperties/1.0.0/schema.json", "version": "1.0",
                                     "artifacts": [{"report": {"path": "LectureWise.Report"}}],
                                     "settings": {"enableAutoRecovery": True}})
-    n = sum(len(v) for _, v in PAGES.values())
+    n = sum(len(v) for _, v, _ in PAGES.values())
     print(f"wrote {OUT / 'LectureWise.pbip'}: {len(TABLES)} tables, {len(RELATIONSHIPS)} relationships, "
           f"{len(measure_names['fact_minute'])} measures, {len(PAGES)} pages, {n} visuals")
 

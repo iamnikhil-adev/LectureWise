@@ -1,83 +1,69 @@
 table slides
-	lineageTag: e22b6563-9173-44d9-a95f-a4c3e270d086
 
 	column slide_id
 		dataType: int64
-		lineageTag: e83247eb-3137-46d7-8488-e00c1895a7d7
 		summarizeBy: none
 		sourceColumn: slide_id
 
 	column lecture_no
 		dataType: int64
 		isHidden
-		lineageTag: 1b097622-37ce-4667-8e3b-2931da010751
 		summarizeBy: none
 		sourceColumn: lecture_no
 
 	column topic_key
 		dataType: int64
 		isHidden
-		lineageTag: 1aca7263-6d17-4fba-8992-7b8c2ad981df
 		summarizeBy: none
 		sourceColumn: topic_key
 
 	column minute_index
 		dataType: int64
-		lineageTag: 56ab2272-db78-4716-8559-7c301830d208
 		summarizeBy: none
 		sourceColumn: minute_index
 
 	column first_sec
 		dataType: int64
-		lineageTag: 27db18ec-6db6-4510-be56-167b64286833
 		summarizeBy: none
 		sourceColumn: first_sec
 
 	column last_sec
 		dataType: int64
-		lineageTag: 7f4bdf86-26cc-461a-b99f-421c096c2e60
 		summarizeBy: none
 		sourceColumn: last_sec
 
 	column on_screen_sec
 		dataType: int64
-		lineageTag: 370b14f1-8d26-4281-ac83-ea7585737857
 		summarizeBy: none
 		sourceColumn: on_screen_sec
 
 	column start_label
 		dataType: string
-		lineageTag: 4589e3d4-9266-4665-8d22-95d7197eb29f
 		summarizeBy: none
 		sourceColumn: start_label
 
 	column title
 		dataType: string
-		lineageTag: f1b7e805-ae47-412e-a82d-9cbc9ba45393
 		summarizeBy: none
 		sourceColumn: title
 
 	column text
 		dataType: string
-		lineageTag: a81accef-e105-46bb-9747-96053e7f1e69
 		summarizeBy: none
 		sourceColumn: text
 
 	column words
 		dataType: int64
-		lineageTag: 6d1b22fe-4e26-4389-94a9-a4084e688925
 		summarizeBy: none
 		sourceColumn: words
 
 	column mean_ocr_score
 		dataType: double
-		lineageTag: 3b65d3b4-f404-40d3-bb04-4e95f8fdf41e
 		summarizeBy: none
 		sourceColumn: mean_ocr_score
 
 	column video_link
 		dataType: string
-		lineageTag: 3e9c1aac-df76-4561-adcc-b544e9f39a36
 		dataCategory: WebUrl
 		summarizeBy: none
 		sourceColumn: video_link
@@ -91,4 +77,3 @@ table slides
 				    Typed = Table.TransformColumnTypes(Promoted, {{"slide_id", Int64.Type}, {"lecture_no", Int64.Type}, {"topic_key", Int64.Type}, {"minute_index", Int64.Type}, {"first_sec", Int64.Type}, {"last_sec", Int64.Type}, {"on_screen_sec", Int64.Type}, {"start_label", type text}, {"title", type text}, {"text", type text}, {"words", Int64.Type}, {"mean_ocr_score", type number}, {"video_link", type text}}, "en-US")
 				in
 				    Typed
-

@@ -1,5 +1,1 @@
 expression ProjectFolder = "C:\Users\Nikhil\Desktop\Projects\LectureWise" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	lineageTag: fa87ef1a-01ac-43e0-a003-58465dceed5a
-
-	annotation PBI_ResultType = Text
-
